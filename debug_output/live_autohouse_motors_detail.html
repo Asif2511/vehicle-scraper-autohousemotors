@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>2008 MITSUBISHI LANCER CJ for sale - $4,988</title>
+    <meta name="description" content="Looking for a USED MITSUBISHI LANCER in good condition and at a great price? Autohouse Motors has a SILVER 2008 MITSUBISHI LANCER CJ in stock at our dealership with 166,300 km on the clock." />
+    <meta name="keywords" content="" />    
+
+    <link rel="shortcut icon" href="/Content/images/favicon.ico" type="image/x-icon" />
+    
+    <!-- font -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+
+    <!-- font icon -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css">
+        
+    
+
+           
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.rootUrl = '/';
+    </script>
+    <!--Begin main Libarys js Request -->
+            <script src="/Areas/Stock/Scripts/jquery-1.10.2.js" type="text/javascript" ></script>
+        <script src="/Areas/Stock/Scripts/jquery-ui.js" type="text/javascript" ></script>
+        <script src="/Areas/Stock/Scripts/jquery.ui.touch-punch.min.js" type="text/javascript"></script>
+    <script src="/Areas/Stock/Scripts/jquery.min.validationEngine-en.js"   type="text/javascript" ></script>
+    <script src="/Areas/Stock/Scripts/jquery.min.validationEngine.js" type="text/javascript" ></script>
+    <script src="/Areas/Stock/Scripts/LoadDataByAjax/ProccessAjax.js" type="text/javascript"></script>
+    <!-- http://bob.ippoli.to/archives/2006/01/06/in-development-flashticle/
+http://worldhousefinder.com/?p=112318
+ -->
+<!-- Begin vu 2014-17-04 Proccess loading captcha -->
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".LoopFromMail").each(function () {
+            var ID_FROM_MAIL = $(this).attr("id");
+            LoadCaptcha(ID_FROM_MAIL);
+        });
+    });
+    function LoadCaptcha(ID_FROM_MAIL) {
+        var sUrlAjax = document.getElementById("hidenUri").value + '/FromStock/GetCaptchaOne';
+        $.ajax({
+            url: sUrlAjax,
+            type: "GET",
+            dataType: "jsonp",
+            //crossDomain: true,
+            cache: false,
+            jsonp: "callback",
+            success: function (result) {
+                $("#" + ID_FROM_MAIL + " #captchaID").val(result[1].value);
+                $("#" + ID_FROM_MAIL + " #images img").remove();
+                var sUrlImageCaptcha = result[2].value.toLowerCase();
+                sUrlImageCaptcha = sUrlImageCaptcha.replace("http:", "");
+                sUrlImageCaptcha = sUrlImageCaptcha.replace("https:", "");
+                //                if (document.getElementById("hidenUri").value.indexOf("https:") > -1) {
+                //                    sUrlImageCaptcha = sUrlImageCaptcha.replace("http", "https");
+                //                }
+                $("#" + ID_FROM_MAIL + " #images").html("<img src='" + sUrlImageCaptcha + "' />");
+            }
+        });
+    }
+</script>
+<!-- End vu 2014-17-04 Proccess loading captcha -->
+
+<!--- Begin vu 2014-17-04 Proccess form send email for detail1,2 contact --->
+<script type="text/javascript">
+    
+    function ProccessSendMail(status, form, json, options) {
+        if (status == true) {            
+            var ID_FROM_MAIL = $(form).attr("id");
+            FN_SetValueBodyAndSbuject(ID_FROM_MAIL, options.sFrmTyes)
+            var sUrlAjaxSendMail = document.getElementById("hidenUri").value + '/FromStock/SendMailOne';
+            $.ajax({
+                url: sUrlAjaxSendMail,
+                type: 'POST',
+                data: $('#' + ID_FROM_MAIL).serialize(),
+                dataType: "jsonp",
+                //crossDomain: true,
+                cache: false,
+                jsonp: "callback",
+                success: function (result) {
+
+                    var CheckUrl = $('#' + ID_FROM_MAIL + ' #txt_url').val().trim();
+                    if (CheckUrl != "") {
+                        window.location = $('#' + ID_FROM_MAIL + ' #txt_url').val();
+                        return false;
+                    }
+                    else {
+                        //$(form).find("#hidden-ss-field").val()
+                        var sIdElementSuccess = "#id-infor-sent-email-successful" + (options.sFrmTyes == "FrmDetailTen" || options.sFrmTyes == "FrmDetailTen-BulkOfferList" ? "-" + ID_FROM_MAIL : "");                        
+                        if (typeof ($(form).find("#hidden-ss-field").val()) != "undefined") {
+                            idss = $(form).find("#hidden-ss-field").val();
+                        }
+                        var txt_sign = $('#' + ID_FROM_MAIL + ' #txt_sign').val();
+                        $(sIdElementSuccess).html("<strong>We have received your enquiry and will be in touch with you shortly.</strong><br /><br />Regards,<br />The team at " + txt_sign);
+                        $("#" + ID_FROM_MAIL).hide();
+                        $(sIdElementSuccess).show();
+                        //$('#text-header-popup').html("Thank You");
+                        //$('#text-content-popup').html("<strong>We have received your enquiry and will be in touch with you shortly.</strong><br /><br />Regards,<br />The team at " + txt_sign);
+                        //$('#btnPopupSubmitFrm').click();
+                        //$('#' + ID_FROM_MAIL + ' #btnSendMail').prop('disabled', false);
+                        //$('#' + ID_FROM_MAIL + ' #your_name').val("");
+                        //$('#' + ID_FROM_MAIL + ' #your_phone').val("");
+                        //$('#' + ID_FROM_MAIL + ' #first_name').val("");
+                        //$('#' + ID_FROM_MAIL + ' #last_name').val("");
+                        //$('#' + ID_FROM_MAIL + ' #inputMake').val("");
+                        //$('#' + ID_FROM_MAIL + ' #inputModel').val("");
+                        //$('#' + ID_FROM_MAIL + ' #txt_from').val("");
+                        //$('#' + ID_FROM_MAIL + ' #messenger').val("");
+                        //$('#' + ID_FROM_MAIL + ' #captchaCode').val("");
+                        //$('#' + ID_FROM_MAIL + ' #images img').remove();
+                        //LoadCaptcha(ID_FROM_MAIL);
+                    }
+                } //ss
+            });        //ajax            
+        }
+    }
+    $(document).ready(function () {
+
+        var sUrlAjaxSendMail_Contacts = $('#hidenUri').length > 0 ? $('#hidenUri').val() + '/FromStock/ValidationBeforeSendMailOne' : '/FromStock/ValidationBeforeSendMailOne';
+
+        //begin tan 20161101
+        $("#FromMail-Ask-A-Question").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmAskAQuestion"
+        });
+        //end tan 20161101
+
+        $("#FromMail-Make-Enquiry").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailOneTwo"
+        });
+        $("#FromMail-ContactUS").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmContactUS"
+        });
+        $("#FromMail-GeneralEnquiry").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "GeneralEnquiry"
+        });
+        $("#FromMail-Make-Enquiry-Three").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailThree"
+        });
+        // begin Tan 20170412
+        $("#FromMail-Make-Enquiry-Four").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailFour"
+        });
+        // end Tan 20170412
+
+        //*** begin nhan 2014.07.02
+        $("#FromMail-SendFriend").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmSendFirend"
+        });
+
+        //*** end nhan 2014.07.02
+
+        //*** Minh :: 2016Mar03 :: validate from mail for Detail 10 begin***
+        $("#FromMail-BuyItNow").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailTen"
+        });
+        $("#FromMail-MakeAnOffer").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailTen"
+        });
+        $("#FromMail-BulkOfferList").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailTen-BulkOfferList"
+        });
+        //*** Minh :: 2016Mar03 :: validate from mail for Detail 10 begin***
+    })
+    
+ 
+    //*** End vu 2014-04-17  proccess datail one two email ***//
+    //*** Begin 2014-04-17 Set Value for body and subject ***//
+    function FN_SetValueBodyAndSbuject(ID_FROM_MAIL, sFrmTyes) {
+        var txt_Message = $('#' + ID_FROM_MAIL + ' #txt_Message').val();
+        var your_name = $('#' + ID_FROM_MAIL + ' #your_name').val();
+        var your_phone = $('#' + ID_FROM_MAIL + ' #your_phone').val();
+        var your_mss = $('#' + ID_FROM_MAIL + ' #messenger').val();
+        var captchaCode = $('#' + ID_FROM_MAIL + ' #captchaCode').val();
+        var txt_from = $('#' + ID_FROM_MAIL + ' #txt_from').val();
+        //*** begin nhan 2014.07.02
+        var friend_name = $('#' + ID_FROM_MAIL + ' #friend_name').val();
+        var friend_mail = $('#' + ID_FROM_MAIL + ' #friend_mail').val();
+
+        //*** end nhan 2014.07.02
+        //var txt_subject = $('#' + ID_FROM_MAIL + ' #txt_subject').val();
+        switch (sFrmTyes) {
+            //*** begin tan 2016.11.01 
+            case "FrmAskAQuestion":
+                var id_subject = $('#id_subject').val();
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val(id_subject);  //subject
+                var id_vehicle = $('#id_vehicle').val(); //model
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br>" + "<br> Your Question/Enquiry: " + your_mss + "");
+                break;
+            //*** end tan 2016.11.01
+            
+            case "FrmDetailOneTwo":
+                var id_subject = $('#id_subject').val();
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val(id_subject);  //subject
+                var id_vehicle = $('#id_vehicle').val(); //model
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br>" + "<br> Comments: " + your_mss + "");
+                break;
+            case "FrmSendFirend":
+                var txt_userName = $('#' + ID_FROM_MAIL + ' #your_name').val();
+                //var txt_userEmail = $('#' + ID_FROM_MAIL + ' #txt_from').val();
+                var txt_friendName = $('#' + ID_FROM_MAIL + ' #friend_name').val();
+                //var txt_friendEmail = $('#' + ID_FROM_MAIL + ' #friend_email').val();
+                var txt_content = $('#' + ID_FROM_MAIL + ' #messenger').val();
+                var txt_url = $('#' + ID_FROM_MAIL + ' #txt_Message').val();
+                var txt_nameCopany = $('#' + ID_FROM_MAIL + ' #txt_sign').val();
+                $('#' + ID_FROM_MAIL + " #emailTo").val($("#" + ID_FROM_MAIL + " #friend_email").val());
+                $('#' + ID_FROM_MAIL + " #emailcc").val($("#" + ID_FROM_MAIL + " #txt_from").val());
+                $('#' + ID_FROM_MAIL + " #txt_subject").val("Hi " + txt_friendName + " I thought you might like this vehicle");
+                $('#' + ID_FROM_MAIL + ' #body').val("Hi " + txt_friendName + "<br></br><br></br>I was looking at vehicles on the " + txt_nameCopany + " website and thought you might like this one.<br></br>" + txt_content + "<br><br>Click on the link to view:<br></br>" + txt_url + "<br><br>Regards,<br><br>" + txt_userName);
+                break;
+            case "FrmDetailThree":
+                var txt_Suburb = $('#' + ID_FROM_MAIL + ' #txt_Suburb').val();
+                var txt_Postcode = $('#' + ID_FROM_MAIL + ' #txt_Postcode').val();
+                var txt_hiddenFlag = $('#' + ID_FROM_MAIL + ' #id-hidden-flag-send-mail').val();
+                var txt_Make = $('#' + ID_FROM_MAIL + ' #txt_Make').val();
+                var txt_Model = $('#' + ID_FROM_MAIL + ' #txt_Model').val();
+                var txt_Year = $('#' + ID_FROM_MAIL + ' #txt_Year').val();
+                var txt_Kms = $('#' + ID_FROM_MAIL + ' #txt_Kms').val();
+                var id_subject = $('#id_subject').val();
+                var id_validate_stype = $('#txt_validate_stype').val();
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val(id_subject);  //subject
+                var id_vehicle = $('#id_vehicle').val(); //model
+                if (txt_hiddenFlag == "frmhide" && id_validate_stype != "tractor") {
+                    $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Suburb: " + txt_Suburb + "<br> Postcode: " + txt_Postcode + "<br>" + "<br> Comments: " + your_mss + "");
+                }
+                else if (id_validate_stype == "tractor") {
+                    $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + txt_Postcode + "<br>" + "<br> Comments: " + your_mss + "<br>");
+                }
+                else {
+                    if (typeof (txt_Make) != "undefined" && typeof (txt_Make) != "undefined" && typeof (txt_Model) != "undefined" && typeof (txt_Year) != "undefined" && typeof (txt_Kms) != "undefined") {
+                        $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Suburb: " + txt_Suburb + "<br> Postcode: " + txt_Postcode + "<br>" + "<br> Comments: " + your_mss + "<br>" + "<br> Make: " + txt_Make + "<br> Model: " + txt_Model + "<br> Year: " + txt_Year + "<br> Kms: " + txt_Kms + "");
+                    } 
+                    else {
+                        $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Suburb: " + txt_Suburb + "<br> Postcode: " + txt_Postcode + "<br>" + "<br> Comments: " + your_mss );
+                    }
+
+                }
+                break;
+
+            // tan begin 20170412
+            case "FrmDetailFour":
+                var txt_OfferAmount = $('#' + ID_FROM_MAIL + ' #txt_OfferAmount').val();
+                var ckb_finance = document.getElementById("ckb_finance").checked ? "YES" : "NO";
+                var txt_hiddenFlag = $('#' + ID_FROM_MAIL + ' #id-hidden-flag-send-mail').val();
+                var txt_Make = $('#' + ID_FROM_MAIL + ' #txt_Make').val();
+                var txt_Model = $('#' + ID_FROM_MAIL + ' #txt_Model').val();
+                var txt_Year = $('#' + ID_FROM_MAIL + ' #txt_Year').val();
+                var txt_Kms = $('#' + ID_FROM_MAIL + ' #txt_Kms').val();
+                var id_subject = $('#id_subject').val();
+                var id_validate_stype = $('#txt_validate_stype').val();
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val(id_subject);  //subject
+                var id_vehicle = $('#id_vehicle').val(); //model
+                if (typeof (txt_Make) != "undefined" && typeof (txt_Make) != "undefined" && typeof (txt_Model) != "undefined" && typeof (txt_Year) != "undefined" && typeof (txt_Kms) != "undefined") {
+                    $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Offer Amount: " + txt_OfferAmount + "<br> Do You Need Finance? " + ckb_finance + "<br>" + "<br> Comments: " + your_mss + "<br>" + "<br> Make: " + txt_Make + "<br> Model: " + txt_Model + "<br> Year: " + txt_Year + "<br> Kms: " + txt_Kms + "");
+                }
+                else {
+                    $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Offer Amount: " + txt_OfferAmount + "<br> Do You Need Finance? " + ckb_finance + "<br>" + "<br> Comments: " + your_mss);
+                }
+                break;
+            // tan end 20170412
+
+            case "GeneralEnquiry":
+                var radio_button = $('input:radio[name=radio]:checked').val();
+                var address_name = $('#' + ID_FROM_MAIL + ' #address_name').val();
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br> Name: " + your_name + "<br> Address: " + address_name + "<br> Email: " + txt_from + "<br> Phone: " + your_phone + "<br>Type of Service: " + radio_button + "<br> Comments & Details: " + your_mss + "");
+                break;
+            case "FrmDetailTen":
+                var sDealershipName = $('#' + ID_FROM_MAIL + ' #dealership_name').val();
+                var sEmail = $('#' + ID_FROM_MAIL + ' #email').val();
+                var sOffer = $('#' + ID_FROM_MAIL + ' #offer').length > 0 ? $('#' + ID_FROM_MAIL + ' #offer').val() : "";
+                sOffer = sOffer != "" ? "<br> Offer " + sOffer : "";
+                var sVehicleInfo = $('#id_vehicle').val(); //*** vehicle-info. ex: Stock Number:5964 <br />Vehicle: 2012 GREAT WALL X240 CC6461KY MY12 ***
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val($('#id_subject').val());  //subject
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + sVehicleInfo + "<br><br> Dealership Name: " + sDealershipName + "<br> Email: " + sEmail + "<br> Phone: " + your_phone + sOffer);
+                break;
+            case "FrmDetailTen-BulkOfferList":
+                var sDealershipName = $('#' + ID_FROM_MAIL + ' #dealership_name_modal').val();
+                var sEmail = $('#' + ID_FROM_MAIL + ' #email_modal').val();
+                var sOffer = $('#' + ID_FROM_MAIL + ' #offer_modal').val();
+
+                var localStorageBulkOffer = localStorage.getItem("veh_bulk_offer_lift");
+                var aVehBulkOffer = JSON.parse(localStorageBulkOffer);
+                var sVehBulkOffer = "<br>";
+                $.each(aVehBulkOffer, function (index, item) {
+                    var sOfferItem = $('.col-group-item-' + (index + 1)).find("div input").val();
+                    sVehBulkOffer += "<br>" + (index + 1) + ". " + item + "<br> Offer: " + sOfferItem;
+                });
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val($('#id_subject').val());  //subject
+                //$('#' + ID_FROM_MAIL + ' #body').val(txt_Message + sVehBulkOffer + "<br><br> Dealership Name: " + sDealershipName + "<br> Email: " + sEmail + "<br> Offer: " + sOffer);
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + sVehBulkOffer + "<br><br> Dealership Name: " + sDealershipName + "<br> Email: " + sEmail);
+                break;
+            default:
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br> Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Comments: " + your_mss + "");
+                break;
+        }
+        
+    }
+    //*** End 2014-04-17 Set Value for body and subject ***//
+</script>
+<!--- End vu 2014-17-04 Proccess form send email for detail1,2 contact --->
+
+<!--- Begin vu 2014-04-17 form mail Finance --->
+<script type="text/javascript">
+    function Onclick_Submit_Finance(ID_FROM_MAIL, AgreeDisclaimer) {
+        //alert("bbbb" + ID_FROM_MAIL);
+        if (document.getElementById('AgreeDisclaimer').checked == false) {
+            alert("please check before proceeding");
+        }
+        else{
+            $('.cl-control-second-applicant3').html("");
+            var blCheckFrom = $('#' + ID_FROM_MAIL).validationEngine('validate');
+            if (blCheckFrom) {
+                var vehicle_info = $('#' + ID_FROM_MAIL + ' #vehicle_info').val();
+                var txt_Message = $('#' + ID_FROM_MAIL + ' #txt_Message').val();
+                var first_name = $('#' + ID_FROM_MAIL + ' #first_name').val();
+                var middle_name = $('#' + ID_FROM_MAIL + ' #middle_name').val();
+                var last_name = $('#' + ID_FROM_MAIL + ' #last_name').val();
+                var date_of_birth = $('#' + ID_FROM_MAIL + ' #date_of_birth').val();
+                var email_address = $('#' + ID_FROM_MAIL + ' #email_address').val();
+                var home_phone = $('#' + ID_FROM_MAIL + ' #home_phone').val();
+                var work_phone = $('#' + ID_FROM_MAIL + ' #work_phone').val();
+                var mobile = $('#' + ID_FROM_MAIL + ' #mobile').val();
+                var address = $('#' + ID_FROM_MAIL + ' #address').val();
+                var suburb = $('#' + ID_FROM_MAIL + ' #suburb').val();
+                var state = $('#' + ID_FROM_MAIL + ' #state').val();
+                var postcode = $('#' + ID_FROM_MAIL + ' #postcode').val();
+                var license_number = $('#' + ID_FROM_MAIL + ' #license_number').val();
+                var marital_status = $('#' + ID_FROM_MAIL + ' #marital_status').val();
+                var property_status = $('#' + ID_FROM_MAIL + ' #property_status').val();
+                var dependants = $('#' + ID_FROM_MAIL + ' #dependants').val();
+
+                var current_employment_type = $('#' + ID_FROM_MAIL + ' #current_employment_type').val();
+                var weekly_income = $('#' + ID_FROM_MAIL + ' #weekly_income').val();
+                var length_of_current_employment = $('#' + ID_FROM_MAIL + ' #length_of_current_employment').val();
+                var credit_status = $('#' + ID_FROM_MAIL + ' #credit_status').val();
+
+                //                 var dependants = $('#' + ID_FROM_MAIL + ' #dependants').val();
+
+                var loan_amount = $('#' + ID_FROM_MAIL + ' #loan_amount').val();
+                var vehicle_information = $('#' + ID_FROM_MAIL + ' #vehicle_information').val();
+
+                var captchaCode = $('#' + ID_FROM_MAIL + ' #captchaCode').val();
+                var txt_from = $('#' + ID_FROM_MAIL + ' #txt_from').val();
+                var txt_subject = $('#' + ID_FROM_MAIL + ' #txt_subject').val();
+
+                //from two
+                var frm2_first_name = $('#' + ID_FROM_MAIL + ' #frm2_first_name').val();
+                var frm2_middle_name = $('#' + ID_FROM_MAIL + ' #frm2_middle_name').val();
+                var frm2_last_name = $('#' + ID_FROM_MAIL + ' #frm2_last_name').val();
+                var frm2_date_of_birth = $('#' + ID_FROM_MAIL + ' #frm2_date_of_birth').val();
+                var frm2_email_address = $('#' + ID_FROM_MAIL + ' #frm2_email_address').val();
+                var frm2_home_phone = $('#' + ID_FROM_MAIL + ' #frm2_home_phone').val();
+                var frm2_work_phone = $('#' + ID_FROM_MAIL + ' #frm2_work_phone').val();
+                var frm2_mobile = $('#' + ID_FROM_MAIL + ' #frm2_mobile').val();
+                var frm2_address = $('#' + ID_FROM_MAIL + ' #frm2_address').val();
+                var frm2_suburb = $('#' + ID_FROM_MAIL + ' #frm2_suburb').val();
+                var frm2_state = $('#' + ID_FROM_MAIL + ' #frm2_state').val();
+                var frm2_postcode = $('#' + ID_FROM_MAIL + ' #frm2_postcode').val();
+                var frm2_license_number = $('#' + ID_FROM_MAIL + ' #frm2_license_number').val();
+                var frm2_marital_status = $('#' + ID_FROM_MAIL + ' #frm2_marital_status').val();
+                var frm2_property_status = $('#' + ID_FROM_MAIL + ' #frm2_property_status').val();
+                var frm2_dependants = $('#' + ID_FROM_MAIL + ' #frm2_dependants').val();
+
+                var frm2_current_employment_type = $('#' + ID_FROM_MAIL + ' #frm2_current_employment_type').val();
+                var frm2_weekly_income = $('#' + ID_FROM_MAIL + ' #frm2_weekly_income').val();
+                var frm2_length_of_current_employment = $('#' + ID_FROM_MAIL + ' #frm2_length_of_current_employment').val();
+                var frm2_credit_status = $('#' + ID_FROM_MAIL + ' #frm2_credit_status').val();
+                var sInfoFromTwo = "";
+                //frm2_first_name
+                if (typeof ($('#frm2_first_name').val()) != "undefined") {
+                    //alert($('#frm2_first_name').val());
+                    sInfoFromTwo = "<br><br><b>Applicant Information - Applicant 2:</b>" +
+                                                      "<br> First name: " + frm2_first_name +
+                                                      "<br> Middle name: " + frm2_middle_name +
+                                                      "<br> Last name: " + frm2_last_name +
+                                                      "<br> Date of birth: " + frm2_date_of_birth +
+                                                      "<br> Email address: " + frm2_email_address +
+                                                      "<br> Home phone: " + frm2_home_phone +
+                                                      "<br> Work phone: " + frm2_work_phone +
+                                                      "<br> Mobile: " + frm2_mobile +
+                                                      "<br> Address: " + frm2_address +
+                                                      "<br> Suburb: " + frm2_suburb +
+                                                      "<br> State: " + frm2_state +
+                                                      "<br> Postcode: " + frm2_postcode +
+                                                      "<br> License number: " + frm2_license_number +
+                                                      "<br> Marital status: " + frm2_marital_status +
+                                                      "<br> Property status: " + frm2_property_status +
+                                                      "<br> Dependants: " + frm2_dependants +
+
+                                                      "<br><br><b>Employment and Credit History - Applicant 2:</b>" +
+                                                      "<br> Current employment type: " + frm2_current_employment_type +
+                                                      "<br> Weekly income: " + frm2_weekly_income +
+                                                      "<br> Length of current employment: " + frm2_length_of_current_employment +
+                                                      "<br> Credit status: " + frm2_credit_status + "";
+                }
+                //alert(sInfoFromTwo);
+                //////////////end
+                var sInfoFromOne = txt_Message + "<br><br>" + vehicle_info + 
+                                                      "<br><b>Applicant Information:</b>" +
+                                                      "<br> First name: " + first_name +
+                                                      "<br> Middle name: " + middle_name +
+                                                      "<br> Last name: " + last_name +
+                                                      "<br> Date of birth: " + date_of_birth +
+                                                      "<br> Email address: " + email_address +
+                                                      "<br> Home phone: " + home_phone +
+                                                      "<br> Work phone: " + work_phone +
+                                                      "<br> Mobile: " + mobile +
+                                                      "<br> Address: " + address +
+                                                      "<br> Suburb: " + suburb +
+                                                      "<br> State: " + state +
+                                                      "<br> Postcode: " + postcode +
+                                                      "<br> License number: " + license_number +
+                                                      "<br> Marital status: " + marital_status +
+                                                      "<br> Property status: " + property_status +
+                                                      "<br> Dependants: " + dependants +
+
+                                                      "<br><br><b>Employment and Credit History:</b>" +
+                                                      "<br> Current employment type: " + current_employment_type +
+                                                      "<br> Weekly income: " + weekly_income +
+                                                      "<br> Length of current employment: " + length_of_current_employment +
+                                                      "<br> Credit status: " + credit_status + " "
+
+                                                      + sInfoFromTwo +
+
+                                                      "<br><br><b>Loan Information:</b>" +
+                                                      "<br> Loan amount: " + loan_amount +
+                                                      "<br> Vehicle information: " + vehicle_information + "";
+
+                $('#' + ID_FROM_MAIL + ' #body').val(sInfoFromOne);
+                ValidateCaptcha(ID_FROM_MAIL);
+            }
+            else { }
+             }
+            return false;
+        }
+
+
+        function funcSecondApplicant(e) {
+
+            if (e.value == "YES") {
+                var sFlagClick = $('#LoadFormTwo').attr("flagClick");
+                if (sFlagClick != "YES") {
+                    $('#LoadFormTwo').attr("flagClick", "YES");
+
+                    $('#LoadFormTwo').append('<div id="removefrom">'
+                    //
+                    + '<h4 class="lighter-blue">Applicant Information 2</h4>'
+                    + '<div class="row">'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_first_name">First name*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_first_name" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_middle_name">Middle name</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_middle_name" placeholder="" class="form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_last_name">Last name*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_last_name" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_date_of_birth">Date of birth (DD/MM/YYYY)*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_date_of_birth" placeholder="" class="validate[required,funcCall[DateFormat]] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_email_address">Email address*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_email_address" placeholder="" name ="from" class="validate[required,custom[email]] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_home_phone">Home phone*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_home_phone" placeholder="" class="validate[required,custom[onlyNumber]] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_work_phone">Work phone*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_work_phone" placeholder="" class="validate[required,custom[onlyNumber]] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_mobile">Mobile*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_mobile" placeholder="" class="validate[required,custom[onlyNumber]] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_address">Address*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_address" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_suburb">Suburb*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_suburb" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_state">State*</label>'
+                    + '<div class="controls">'
+                    + '<select id="frm2_state" class="form-control">'
+                    + '<option value="">Select...</option>'
+                    + '<option value="QLD">QLD</option>'
+                    + '<option value="NSW">NSW</option>'
+                    + '<option value="VIC">VIC</option>'
+                    + '<option value="SA">SA</option>'
+                    + '<option value="WA">WA</option>'
+                    + '<option value="NT">NT</option>'
+                    + '<option value="ACT">ACT</option>'
+                    + '<option value="TAS">TAS</option>'
+                    + '</select>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_postcode">Postcode*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_postcode" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_license_number">License number</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_license_number" placeholder="" class="form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_marital_status">Marital status</label>'
+                    + '<div class="controls">'
+                    + '<select id="frm2_marital_status" class="form-control">'
+                    + '<option value="">Select...</option>'
+                    + '<option value="Single">Single</option>'
+                    + '<option value="Married">Married</option>'
+                    + '<option value="Defacto">Defacto</option>'
+                    + '</select>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_property_status">Property status</label>'
+                    + '<div class="controls">'
+                    + '<select id="frm2_property_status" class="form-control">'
+                    + '<option value="">Select...</option>'
+                    + '<option value="Boarding">Boarding</option>'
+                    + '<option value="Renting">Renting</option>'
+                    + '<option value="Buying">Buying</option>'
+                    + '<option value="Other">Other</option>'
+                    + '</select>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_dependants">Dependants</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_dependants" placeholder="Dependants" class="form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div style="clear:both;"></div><br />'
+                    + '<h4>Employment and Credit History 2</h4>'
+                    + '<div class="row">'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_current_employment_type">Current employment type</label>'
+                    + '<div class="controls">'
+                    + '<select id="frm2_current_employment_type" class="form-control">'
+                    + '<option value="">Select...</option>'
+                    + '<option value="Casual">Casual</option>'
+                    + '<option value="Part Time">Part Time</option>'
+                    + '<option value="Full Time">Full Time</option>'
+                    + '<option value="Benefits">Benefits</option>'
+                    + '</select>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_weekly_income">Weekly income</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_weekly_income" placeholder="" class="form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_length_of_current_employment">Length of current employment*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_length_of_current_employment" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_credit_status">Credit status</label>'
+                    + '<div class="controls">'
+                    + '<select id="frm2_credit_status" class="form-control">'
+                    + '<option value="">Select...</option>'
+                    + '<option value="Excellent">Excellent</option>'
+                    + '<option value="Good">Good</option>'
+                    + '<option value="Average">Average</option>'
+                    + '<option value="Known Default">Known Default</option>'
+                    + '<option value="Court Judgement">Court Judgement</option>'
+                    + '<option value="Bankruptcy">Bankruptcy</option>'
+                    + '</select>'
+                    + '</div>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div style="clear:both;"></div><br />'
+                    //
+                 + '</div>');
+                }
+            } else {
+                $('#removefrom').remove();
+                $('#LoadFormTwo').attr("flagClick", "NO");
+            }
+        }
+
+        function DateFormat(field, rules, i, options) {
+            var regex = /^(0?[1-9]|[12][0-9]|3[01])[\/\-](0?[1-9]|1[012])[\/\-]\d{4}$/;
+            if (!regex.test(field.val())) {
+                return "Please enter date in dd/MM/yyyy format."
+            }
+        }
+    
+</script>
+<!--- End vu 2014-04-17 form mail Finance --->
+
+<!--- Begin 2014-04-07 will remove it  Method validate Captcha --->
+<script type="text/javascript">
+function ValidateCaptcha(ID_FROM_MAIL) {
+        var txt_sign = $('#' + ID_FROM_MAIL + ' #txt_sign').val();
+        var sUrl = $('#' + ID_FROM_MAIL + ' #txt_url').val();
+        var sCaptchaID = $("#" + ID_FROM_MAIL + " #captchaID").val();
+        var sCaptchaCode = $("#" + ID_FROM_MAIL + " #captchaCode").val();
+        var sData = sCaptchaID + "," + sCaptchaCode;
+        var sUrlAjax = document.getElementById("hidenUri").value + '/FromStock/ValidateCaptchaOne';
+        $.ajax({
+            url: sUrlAjax,
+            type: "GET",
+            async: false,
+            data: { "sData": sData },
+            dataType: "jsonp",
+            //crossDomain: true,
+            cache: false,
+            jsonp: "callback",
+            beforeSend: function () {
+                $('#' + ID_FROM_MAIL + ' #btnSendMail').prop('disabled', true);
+            },
+            success: function (data) {
+                if (data) {
+                    var sUrlAjaxSendMail = document.getElementById("hidenUri").value + '/FromStock/SendMailOne';
+                    $.ajax({
+                        url: sUrlAjaxSendMail,
+                        type: 'POST',
+                        data: $('#' + ID_FROM_MAIL).serialize(),
+                        dataType: "jsonp",
+                        //crossDomain: true,
+                        cache: false,
+                        jsonp: "callback",
+                        success: function (result) {
+                            var CheckUrl = $('#' + ID_FROM_MAIL + ' #txt_url').val().trim();
+                            if (CheckUrl != "") {
+                                window.location = $('#' + ID_FROM_MAIL + ' #txt_url').val();
+                                return false;
+                            } else {
+                                    $('#text-header-popup').html("Thank You");
+                                    $('#text-content-popup').html("<strong>We have received your enquiry and will be in touch with you shortly.</strong><br /><br />Regards,<br />The team at " + txt_sign);
+                                    $('#btnPopupSubmitFrm').click();
+                                $('#' + ID_FROM_MAIL + ' #btnSendMail').prop('disabled', false);
+                                $('#' + ID_FROM_MAIL + ' #your_name').val("");
+                                $('#' + ID_FROM_MAIL + ' #your_phone').val("");
+                                $('#' + ID_FROM_MAIL + ' #first_name').val("");
+                                $('#' + ID_FROM_MAIL + ' #last_name').val("");
+                                $('#' + ID_FROM_MAIL + ' #inputMake').val("");
+                                $('#' + ID_FROM_MAIL + ' #inputModel').val("");
+                                $('#' + ID_FROM_MAIL + ' #txt_from').val("");
+                                $('#' + ID_FROM_MAIL + ' #messenger').val("");
+                                $('#' + ID_FROM_MAIL + ' #captchaCode').val("");
+                                $('#' + ID_FROM_MAIL + ' #images img').remove();
+                                LoadCaptcha(ID_FROM_MAIL);
+                            }
+                        } //ss
+                    }); //ajax
+                } else {
+                    $('#text-header-popup').html("Error Captcha");
+                    $('#text-content-popup').html("<strong>Security code did not match</strong><br />");
+                    $('#btnPopupSubmitFrm').click();
+                    $('#' + ID_FROM_MAIL + ' #btnSendMail').prop('disabled', false);
+                    $('#' + ID_FROM_MAIL + ' #captchaCode').val("");
+                    $('#' + ID_FROM_MAIL + ' #images img').remove();
+                    LoadCaptcha(ID_FROM_MAIL);
+                }
+            }
+        });
+    }
+</script>
+<!--- End Method validate Captcha --->
+<script>
+   
+</script>
+    <script type="text/javascript">
+        function GetData(DealerNo, PageSize, iPageNumber, FilterType, FilterNoPhoto) {
+            var oData = null;
+            $.ajax({
+                type: 'GET',
+                url: '/GetStockVH/GetData',
+                async: false,
+                data: {
+                    DealerNo: DealerNo,
+                    PageSize: PageSize,
+                    iPageNumber: iPageNumber,
+                    FilterType: FilterType,
+                    FilterNoPhoto: FilterNoPhoto
+                },
+                dataType: "json",
+                success: function (data) {
+                    oData = data;
+                }
+            });
+            return oData;
+        }
+
+        function formatPrice(price) {
+            if (price == "" || price == null) {
+                return 0;
+            } else {
+
+                var iVal = (parseFloat(price)).toFixed(0); // convert integers(1.234) to float(1.23)
+                var sPrice = iVal.split('.');
+                var rxSplit = new RegExp('([0-9])([0-9][0-9][0-9][,.])');
+                sPrice[0] += '.';
+                do {
+                    sPrice[0] = sPrice[0].replace(rxSplit, '$1,$2');
+                } while (rxSplit.test(sPrice[0]));
+
+                if (sPrice.length > 1) {
+                    sPrice = sPrice.join('');
+                }
+                else {
+                    sPrice = sPrice[0].split('.')[0];
+                }
+                return sPrice;
+            }
+        }
+        function HTMLEncode(str) {
+            var el = document.createElement("div");
+            el.setAttribute('style', 'display:none;');
+            el.innerHTML = str;
+            s = el.innerHTML;
+            //el.remove();
+            return s;
+        }
+    </script>
+    <!--End main Libarys js Request -->
+    <!--Begin libarys for detail1,3,4,5 -->
+        
+        <link href="/Areas/Stock/Content/JsSlider/styleSlider.css" rel="stylesheet" type="text/css"/>
+     <!--End libarys for detail1,3,4,5 -->
+
+    <!--Begin libarys for detail9 -->
+        
+    <!--End libarys for detail9 -->
+
+    <!-- Begin main Libarys css Request -->
+      <link href="/Areas/Stock/Content/masterAreas.css" rel="stylesheet" type="text/css"/>
+      <link href="/Areas/Stock/Content/icons/linecons/style.css" rel="stylesheet" type="text/css" />
+      <link href='//fonts.googleapis.com/css?family=Roboto:400,400italic,700,700italic,500italic,500,300italic,300' rel='stylesheet' type='text/css'>
+	  <link href='//fonts.googleapis.com/css?family=Mr+Dafoe' rel='stylesheet' type='text/css'>
+    <!-- End main Libarys css Request -->
+    <!--Begin include Bootstrap -->
+        <script src="/Areas/Stock/Scripts/respond.min.js" type="text/javascript" ></script>
+            <script src="/Areas/Stock/Content/bootstrap/js/bootstrap.min.js" type="text/javascript" ></script>                    
+        <script src="/Areas/Stock/Scripts/bootstrap-tabcollapse.js" type="text/javascript"></script>
+        <link href="/Areas/Stock/Scripts/validationEngine.jquery.css" rel="stylesheet" type="text/css"/>
+        <link href="/Areas/Stock/Content/bootstrap/css/bootstrap.css" rel="stylesheet" type="text/css"/>
+        <link href="/Areas/Stock/Content/bootstrap/css/bootstrap-theme.css" rel="stylesheet" type="text/css"/>
+            <link href="/Areas/Stock/Content/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <!--End include Bootstrap -->
+        <link href="/Areas/Stock/Content/cssView/cssView12345.css" rel="stylesheet" type="text/css"/>
+       <link href="/Areas/Stock/Content/cssView/cssView19.css" rel="stylesheet" type="text/css"/> 
+    <link href="/Areas/Stock/Content/cssView/detailsView.css" rel="stylesheet" type="text/css"/>
+     
+    
+
+    <link href="/Content/css/master.css" rel="stylesheet" type="text/css" />
+<!-- Facebook Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '957073931857251');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=957073931857251&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Facebook Pixel Code --></head>
+
+<body>
+    
+
+
+<header class="navbar-fixed-top">
+    <div class="header">
+        
+        <div class="diagonal"></div>
+
+        <div class="info-phone-address">
+            <div class="container">
+                <div class="logo pull-left">                
+                    <a href="/">
+                        <img src="/Content/images/Autohouse-Logo.png" class="img-responsive" />
+                    </a>
+                </div>
+                <div class="info-contact pull-right hidden-xs hidden-sm">
+                        <div class="address-class">
+                            <a href="https://goo.gl/maps/tE6BVrGsKeJ2" target="_blank">
+                                <img src="/Content/images/location-icon.png">
+                                <p> 
+                                    725 Heidelberg Road
+<br />
+                        
+                                    Alphington, VIC, 3078
+                                </p>
+                            </a>
+                        </div>
+                        <div class="phone-class">
+                            
+							
+							<img src="/Content/images/phone-icon.png" style="margin-top: 5px;">
+							<div style="float:left;">
+								<a href="tel:0418 326 812" style="float:left; margin: 0;">
+									<p>0418 326 812</p>
+								</a>
+								<a href="tel:0434 630 980" style="margin: 0;">
+									<p>0434 630 980</p>
+								</a>							
+							</div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        <div class="info-phone-address-mobile visible-xs visible-sm">
+                <div class="info-contact hidden-xs">
+                    <div class="address-class">
+                        <a href="https://goo.gl/maps/tE6BVrGsKeJ2" target="_blank">
+                            <img src="/Content/images/location-icon.png">
+                            <p> 
+                                725 Heidelberg Road
+<br />
+                        
+                                Alphington, VIC, 3078
+                            </p>
+                        </a>
+                    </div>
+                    <div class="phone-class">
+                        
+						<img src="/Content/images/phone-icon.png" style="margin-top: 5px;">
+						<div style="float:left;">
+							<a href="tel:0418 326 812" style="float:left; margin: 0;">
+								<p>0418 326 812</p>
+							</a>
+							<a href="tel:0434 630 980" style="margin: 0;">
+								<p>0434 630 980</p>
+							</a>							
+						</div>
+                    </div>
+                </div>
+                <div class="info-contact-showMobile visible-xs">                            
+                    <a href="https://goo.gl/maps/tE6BVrGsKeJ2" target="_blank">
+                        <img src="/Content/images/location-icon.png">
+                    </a>                            
+                    
+					
+					<a href="tel:0418 326 812">
+                        <img src="/Content/images/phone-icon.png">
+                    </a>
+					<a href="tel:0434 630 980">
+                        <img src="/Content/images/phone-icon.png">
+                    </a>
+                </div>
+        </div>
+        <div class="menu-class">
+            <div class="container">
+                <div class="menu">
+                    <!----------------------------- begin menu desktop ------------------------------->
+                    <div class="menu-desktop hidden-xs">
+                        <ul>                            
+                            <li class="active"><a href="/">HOME</a></li>                            
+                            <li class=""><a href="/Used-Cars-For-Sale">USED CARS FOR SALE</a></li>                            
+                            <li class=""><a href="/Finance">FINANCE</a></li>
+                            <li class=""><a href="/Warranty">WARRANTY</a></li>
+                            <li class=""><a href="/Sell-Your-Car">SELL YOUR CAR</a></li>
+                            <li class=""><a href="/Contact-Us">CONTACT US</a></li>
+                        </ul>
+                    </div>                                       
+                    
+                    <!----------------------------- end menu desktop ------------------------------->
+
+                    <!----------------------------- begin menu mobile ------------------------------->
+                    <div class="menu-mobile visible-xs">
+                        <div class="topNav">
+                            <input type="checkbox" id="js-nav-toggle" class="topNav-toggle">
+                                <div class="topNav-inner">
+                                    <div class="topNav-bannerWrapper" id="js-nav-banner">
+                                        <div class="topNav-bannerInner">
+                                            <div class="topNav-right">
+                                                <label for="js-nav-toggle" class="topNav-menu" id="js-nav-label" tabindex="0">
+                                                    <svg class="topNav-menuIcon" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g stroke="#ffffff" stroke-width="2" stroke-linecap="square"><path class="path-1" d="M3,3 L21,3"></path><path class="path-2" d="M3,12 L21,12"></path><path class="path-3" d="M3,21 L21,21"></path></g></g></svg>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <nav class="mainNav">
+                                        <div class="mainNav-inner">
+                                            <ul class="mainNav-list">
+                                                <li class="mainNav-item active">
+                                                    <a href="/" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">HOME</span>                                        
+                                                    </a>
+                                                </li>
+                                                <li class="mainNav-item ">
+                                                    <a href="/Used-Cars-For-Sale" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">USED CARS FOR SALE</span>                                        
+                                                    </a>
+                                                </li>
+                                                <li class="mainNav-item ">
+                                                    <a href="/Finance" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">FINANCE</span>                                        
+                                                    </a>
+                                                </li>
+                                                <li class="mainNav-item ">
+                                                    <a href="/Warranty" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">WARRANTY</span>                                        
+                                                    </a>
+                                                </li>
+                                                <li class="mainNav-item ">
+                                                    <a href="/Sell-Your-Car" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">SELL YOUR CAR</span>                                        
+                                                    </a>
+                                                </li>
+                                                <li class="mainNav-item ">
+                                                    <a href="/Contact-Us" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">CONTACT US</span>                                        
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    <!----------------------------- end menu mobile ------------------------------->    
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+    
+<div id="contentJsonp">
+
+    <input type="hidden" value="http://autohousemotors.com.au" id="hidenUri" />
+
+    <!-- load Galleria -->
+    <script src="/Areas/Stock/Scripts/slidedetail/galleria-1.2.9.min.js" type="text/javascript"></script>
+    <script src='/Areas/Stock/Scripts/slidedetail/galleria.azur.min.js'></script> 
+    <link rel="stylesheet" type="text/css" href='/Areas/Stock/Scripts/slidedetail/galleria.azur.css' />
+
+    <input type="hidden" name="id_vehicle" id="id_vehicle" value="Stock Number:9280 <br />Vehicle: 2008 MITSUBISHI LANCER CJ"/>
+    <input type="hidden" name="id_subject" id="id_subject" value="Website Vehicle Enquiry - 9280: 2008 MITSUBISHI LANCER"/>
+    <div class="DetailViewTwelve">
+	    <div class="container ">
+
+            <h1 class="text-center" style="margin-top: 0;margin-bottom: 20px; font-size: 32px;text-transform: uppercase; padding:0;">Looking for a 2008 MITSUBISHI LANCER at a great price?</h1>
+
+            <div class="product-title">
+
+                <div class="col-md-4 col-lg-3">
+<form action="/Stock/Stocklist/frmBackStockListView" method="post"><input type="hidden" value="/" name="AbsolutePath" />
+<input type="hidden" value="False" name="bFlagDetailView" />
+<input type="hidden" value="1" name="SeoUrl" />
+<input id="sSessionName" name="sSessionName" type="hidden" value="acs.sl19" />  
+<input id="LinkSeo" name="LinkSeo" type="hidden" value="sl19" />                        <div class="cl_search_results">
+                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                            <input type="submit" name="backstocklist" value="Back to Search Results" /> 
+                            
+                        </div> 
+</form>                </div>
+
+                <div class="col-md-8 col-lg-9">
+                    <h2>2008 MITSUBISHI LANCER ES CJ</h2>
+
+                        <div class="product-header">
+                            <!--T 04-03-2014 begin-->                            
+                                <span class="product-price">$4,988</span>
+                                    <span class="drive-away-label">Excl. Govt Charges</span>
+				        </div><!--end:.product-header-->                    
+
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- start col-md-9 -->
+			    <div class="col-md-8 col-lg-9">
+            
+                    <!-- start detail slider -->
+                    <div class="product-slider">
+                        <i class="sold-icon" hidden>SOLD</i>
+                        <div id="galleria">
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370708 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370708&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370708&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370708]' />
+                                        </a>
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370710 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370710&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370710&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370710]' />
+                                        </a>
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370711 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370711&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370711&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370711]' />
+                                        </a>
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370712 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370712&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370712&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370712]' />
+                                        </a>
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370713 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370713&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370713&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370713]' />
+                                        </a>
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370714 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370714&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370714&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370714]' />
+                                        </a>
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370715 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370715&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370715&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370715]' />
+                                        </a>
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370716 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370716&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370716&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370716]' />
+                                        </a>
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370718 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370718&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370718&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370718]' />
+                                        </a>
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370719 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370719&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370719&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370719]' />
+                                        </a>
+                                        <!--string sSrc1 = AWebDevServices.Models.ManagerStockList.GetLinkService("pt2") + "&pic_id=" + 32370720 + "&h=522&q=100";-->
+                                        <a href="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370720&amp;q=100">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370720&amp;q=100" alt='2008 MITSUBISHI LANCER - $4,988 - Photo [32370720]' />
+                                        </a>
+                        </div>
+
+                        <style>
+                            .galleria-info.toggler 
+                            {
+                                display: none;
+                            }
+                        </style>
+
+                        <script type="text/javascript">
+                            // Load the classic theme
+                            //Galleria.loadTheme('galleria.classic.min.js');
+                            // Initialize Galleria
+                            Galleria.run('#galleria', {
+                                /*width: 800,
+                                height: 900,*/
+                                height: 0.71,
+                                swipe: 'auto',
+                                responsive: true,
+                                transition: 'slide',
+                                lightbox: true,
+                                thumbnails: true,
+                                autoplay: 7000
+                            });
+
+
+                            Galleria.ready(function () {
+                                this.bind('image', function (e) {
+                                    // add alt to big image
+                                    e.imageTarget.alt = e.galleriaData.original.alt;
+                                });
+                                this.bind('thumbnail', function (e) {
+                                    // add alt to thumbnails image
+                                    e.thumbTarget.alt = e.galleriaData.original.alt;
+                                });
+                            });
+                        </script>
+                    </div><!--end:.detail-slider-->
+                
+                    
+
+
+                    <!--start:.Comments-accordian-->
+                        <div class="product-comments">                        
+						    <h3>Comments</h3>
+                            <p>STILL AVAILABLE - YES- YES -YES<br><br>MITSUBISHI LANCER 2 LITER ENG 5 SPEED MANUAL VERY ECONOMICAL CAR<br><br>EXCEPTIONAL CONDITION INSIDE AND OUT<br><br>SERVICE BOOKS AND 2 KEYS<br><br>ELECTRIC WINDOWS AND MUCH MUCH MORE. <br><br>RWC AND REGO COMES WITH IT AND 12 MONTH EXTENDED WARRANTY INCLUDED. INSPECTION WILL IMPRESS <br><br>PLEASE GENIUNE ENQUIRES ONLY. <br><br>WE ARE LOCATED JUST OFF THE EASTERN FREEWAY FAIRFEILD AREA. <br><br>PH. 0418 326 812 PETER</p>						
+                        </div>
+                    <!--end:.Comments-accordian-->
+			    </div>
+                <!-- End col-md-9 -->
+
+			    <!-- begin col-md-3 -->
+                <div class="col-md-4 col-lg-3">
+                    <div class="widget form" id="Make_Enquiry">
+				        <h3>MAKE AN ENQUIRY</h3>
+                        <label class="control-label textTitle" for="">Enter your details and our sales team will get in touch with you.</label>
+                        
+
+
+<div id="id-infor-sent-email-successful" style="display:none;"></div>
+<form action="" class="LoopFormMail2" id="FormMailEnquiry3" method="post" recaptcha-google="">            <input type="hidden" value="206" name="WebsiteID"/>
+            <input type="hidden" value="9280" name="stock_number"/>
+            <input type="hidden" value="1519" name="dealer_id"/>    
+            <input type="hidden" value="Vehicle Enquiry" name="EmailType" id="EmailType" />                    
+            <input type="hidden" value="-1" name="captchaID" id="captchaID" />    
+            <input type="hidden" name="to" value="sales@autohousemotors.com.au"/>
+            <input type="hidden" name="cc" value="web@ultimate.net.au"/>
+            <input type="hidden" name="DealerNo" value="9163" />
+            <input type="hidden" name="subject" id="txt_subject" value=""/>
+            <input type="hidden" name="sign" id="txt_sign" value="Autohouse Motors"/>
+            <input type="hidden" name="message" id="txt_Message" value="You have received a stock enquiry from the Autohouse Motors Website, Details below."/>
+            <input type="hidden" name="url" id="txt_url" value="http://autohousemotors.com.au/thank-you"/>
+            <textarea rows="4" cols="50" name="body" id="body" style="display:none;"></textarea>
+            <!-- *************************************************************************** -->
+            <div class="form-group">
+                <label class="control-label" for="inputName">Your Name*</label>
+                <div class="controls">
+                    <input type="text" id="your_name"  name="your_name"  placeholder="" class="validate[required] textbox_calc form-control">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label" for="inputPhone">Phone Number*</label>
+                <div class="controls">
+                    <input type="text" id="your_phone" name="your_phone" placeholder="" class="validate[required,custom[onlyNumber]] textbox_calc form-control">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label" for="inputEmail">Email Address*</label>
+                <div class="controls">
+                    <input type="text" id="txt_from" name="from" placeholder="" class="validate[required,custom[email]] textbox_calc form-control">
+                </div>
+            </div>
+            <!--23.12.2014 begin nhan for check type tractor -->
+                <div class="form-group">
+                    <label class="control-label" for="inputEmail">Suburb</label>
+                    <div class="controls">
+                        <input type="text" id="txt_Suburb" name="Suburb" placeholder="" class="textbox_calc form-control">
+                    </div>
+                </div>
+            <div class="form-group">
+                <label class="control-label" for="inputEmail">Postcode</label>
+                <div class="controls">
+                    <input type="text" id="txt_Postcode" name="Postcode" placeholder="" class=" textbox_calc form-control" />
+                </div>
+            </div>      
+            <div class="form-group">
+                <label class="control-label" for="inputComments">Comments</label>
+                <div class="controls">
+                    <textarea rows="4" cols="50"  id="messenger" placeholder="" class="form-control"></textarea>
+                </div>
+            </div>
+                <div class="form-group">
+                    <div class="idTradeIn">
+                        <label class="labelTradeIn" for="inputTradeIn" onclick="onShowHide('frmshow')">Add a Trade-In?</label>
+                    </div>
+                            
+                    <div class="idHideTradeIn" style="display:none;">
+                        <input type="hidden" id="id-hidden-flag-send-mail" value="frmhide" />
+                        <label class="labelHideTradeIn" for="inputHideTradeIn" onclick="onShowHide('frmhide')">Hide Add a Trade-In</label>
+                        <div class="form-group">
+                            <label class="control-label" for="inputMake">Make</label>
+                            <div class="controls">
+                                <input type="text" id="txt_Make" name="MailMake" placeholder="" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label" for="inputModel">Model</label>
+                            <div class="controls">
+                                <input type="text" id="txt_Model" name="MailModel" placeholder="" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label" for="inputYear">Year</label>
+                            <div class="controls">
+                                <input type="text" id="txt_Year" name="MailYear" placeholder="" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label" for="inputKms">Kms</label>
+                            <div class="controls">
+                                <input type="text" id="txt_Kms" name="MailKms" placeholder="" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label" for="">Enter characters seen below</label>
+                    <div id="images"></div>
+                    <input type="text" name="captchaCode" id="captchaCode" placeholder="" class="validate[required,ajax[customCaptcha]] textbox_calc form-control"/>
+                </div>
+            <div class="form-group">
+                <div class="controls">                      
+                    
+                    
+                    <button type="submit" class="btn btn-primary btn-send" id="btnSendMail">Send Enquiry</button>
+                </div>
+            </div>
+</form>    <script type="text/javascript">
+        function onShowHide(val) {
+            if (val == "frmshow") {
+                $('.idTradeIn').hide();
+                $('.idHideTradeIn').show();
+            } else {
+                $('.idHideTradeIn').hide();
+                $('.idTradeIn').show();
+            }
+            $('#id-hidden-flag-send-mail').val(val);
+        }
+                
+    </script>
+<script type="text/javascript" src="https://www.google.com/recaptcha/api.js"></script>
+<script type="text/javascript" src="/Areas/Stock/Scripts/Main/FromEmail/enquire3.js?1" ></script>
+<script type="text/javascript">
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        //js.src = "//connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v2.0";
+        js.text = 'window.rootUrl = ' + '"/"';
+        fjs.parentNode.insertBefore(js, fjs);
+    } (document, 'script', 'root-url'));
+
+    $('#FormMailEnquiry3').ready(function () {
+        var $frmEnquire3 = new frmEnquire3("FormMailEnquiry3");
+    });
+</script>
+
+
+ <!-- chuyen model  -->
+                    </div>
+                </div>
+                <!-- End col-md-3 -->
+		    </div><!--end:.row-->
+
+
+            <!--bgin:.row-->
+            <div class="row">
+                <div class="col-md-12">                    
+                    <div class="main-content">
+                        <!-- Nav tabs -->
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li role="presentation" class="tabs1 active"><a href="#Vehicle_Details" aria-controls="Vehicle_Details" role="tab" data-toggle="tab">Vehicle Details</a></li>
+                            <li role="presentation" class="tabs4"><a href="#Calculate_Repayments" aria-controls="Calculate_Repayments" role="tab" data-toggle="tab">Calculate Repayments</a></li>
+                            <li role="presentation" class="tabs2 apply_for_finance_tabs" style="display: none;"><a href="#Apply_For_Finance" aria-controls="Apply_For_Finance" role="tab" data-toggle="tab">Apply For Finance</a></li>
+                        </ul>
+                        <!-- Tab panes -->
+                        <div class="tab-content">
+                            
+                            <!-- begin vehicle details -->
+                            <div role="tabpanel" class="tab-pane active" id="Vehicle_Details">
+                                    <h4>Details</h4>
+						        
+
+						        <div class="vehicle_details_body">							    
+								    <table class="product-attribute table">
+									    <tbody>
+                                            
+                                            
+                                                <tr>
+                                                    <th>Stock Number</th>
+											        <td><b>9280</b></td>
+                                                </tr>
+                                                    <tr class="">
+											            <th>Kilometres</th> 
+											            <td><b>166,300 KM</b></td>
+										            </tr>
+										            <tr class="">
+											            <th>Transmission</th>
+											            <td><b>
+                                                        5 Speed Manual
+                                                        </b></td>
+										            </tr>
+                                                    <tr>
+                                                        <th>Reg. Plate</th>
+											            <td><b>WQI701</b></td>
+                                                    </tr>
+
+                                            
+										            <tr class="">
+											            <th>Colour</th>
+											            <td><b>SILVER</b></td>
+										            </tr>
+                                                    <tr>                                            
+                                                        <th>Body Type</th>
+                                                        <td>
+                                                                <b>5 door</b>
+                                                                <b>5 seat</b>
+                                                                <b></b>
+                                                        
+                                                        </td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Drive Type</th>
+                                                            <td><b>Front</b></td>
+                                                    </tr>
+                                                    <tr class="alt">
+											            <th>Engine</th>
+                                                        <td>
+                                                                <b>4 cylinder</b>
+                                                                    <b>Petrol</b>
+                                                        </td>
+
+                                                        
+										            </tr>
+                                                    <tr>
+                                                        <th>VIN</th>
+											            <td><b>JMFLNCX4A9U000546</b></td>
+                                                    </tr>
+									    </tbody>
+								    </table>
+							    </div>					                
+                            </div><!-- end .vehicle_details -->
+
+                            
+
+                            <script type="text/javascript">
+                                function toggleChevron(e) {
+                                    $(e.target)
+                                            .prev('.panel-heading')
+                                            .find("i.indicator")
+                                            .toggleClass('glyphicon-chevron-down glyphicon-chevron-up');
+                                }
+                                $('#standard_features').on('hidden.bs.collapse', toggleChevron);
+                                $('#standard_features').on('shown.bs.collapse', toggleChevron);
+
+                                $('#standard_specifications').on('hidden.bs.collapse', toggleChevron);
+                                $('#standard_specifications').on('shown.bs.collapse', toggleChevron);
+                            </script>
+
+
+                            <!-- begin Calculate_Repayments -->
+                            <div role="tabpanel" class="tab-pane" id="Calculate_Repayments">
+                                
+                                
+                                
+
+<!-- load nouislider -->
+<link rel="stylesheet" href='/Areas/Stock/Scripts/nouislider/css/nouislider.css' type="text/css" />
+
+<div class="frm2-calculator">
+    <div class="loan-amount-class">
+        <p class="text-center"><b>Loan Amount $</b></p>
+        <div id="slider-loan-amount"></div>
+        <input type="hidden" id="loan-amount" name="loan-amount">
+        <input type="hidden" id="car-price" value="4988">
+    </div>
+    
+    <div class="loan-term-class">
+        <p class="text-center"><b>Loan Length/Period</b></p>
+        <div id="slider-loan-term"></div>
+        <input type="hidden" id="loan-term" name="loan-term">
+    </div>
+    
+    <div class="loan-interest-class">
+        <p class="text-center"><b>Interest Rate (%)</b></p>
+        <div id="slider-loan-interest"></div>
+        <input type="hidden" id="loan-interest" name="loan-interest">
+        <input type="hidden" id="interest-rate" value="10">
+        <input type="hidden" id="max-loan" value="4988">
+    </div>
+
+    <div class="repayment-frequency-class">
+        <p class="text-center"><b>Repayment Frequency</b></p>
+        <div class="select-container form-control">
+            <select onchange="calculate();" id="loan-type" class="select-hide" name="">
+                <option value="1">WEEKLY</option>
+                <option value="2">FORTNIGHTLY</option>
+                <option value="3">MONTHLY</option>
+            </select>
+        </div>
+    </div>  
+    
+    <div class="loan-repayments-class">
+        <p class="text-center"><b>Loan Repayments</b></p>
+        <p class="text-center" id="payment"></p>              
+    </div>
+    <p class="text-disclaimer"><b>Disclaimer</b>: This calculator tool is provided for estimation purposes and should not be taken as an official loan application or offer of a loan.  Actual repayment amounts  can depend on different factors and repayment frequency options may not always be available.  We recommend you contact our finance team to learn more about available rates and options based on your circumstances.</p>
+</div>
+
+<script src='/Areas/Stock/Scripts/nouislider/js/jquery.nouislider.all.min.js' type="text/javascript"></script>
+<script src='/Areas/Stock/Scripts/nouislider/js/scriptsCalculate.js' type="text/javascript"></script>
+
+<style type="text/css">#payment span {font-size:18px;} .text-disclaimer {font-size:12px;}</style>
+                            </div><!-- end Calculate_Repayments -->
+
+                            <!-- begin Apply For Finance -->
+                            <div role="tabpanel" class="tab-pane apply_for_finance_tabs" id="Apply_For_Finance" style="display: none;">
+                                <h4>APPLY FOR FINANCE</h4>
+                                <p>Riding away on your new Harley-Davidson motorcycle is easy through our competitive finance options. To find out more, simply start the application process through our online form.</p>
+                                <p><a class="btn btn-primary" href="/motorcycles/apply-for-finance?stock_number=9280&year=2008&make=MITSUBISHI&model=LANCER">APPLY FOR FINANCE</a></p>
+                            </div><!-- end Apply For Finance -->
+                        </div>
+                    </div>                        
+
+                    <!--start:.Dealer-->
+                    <!--end:.Dealer-->
+                        
+                </div>
+            </div><!--end:.row-->
+        </div><!--end:.container-->
+    </div>
+</div>
+
+
+
+
+    
+<!------------------------------------ begin logoHome-class ----------------------------------->
+<div class="logoHome-class">
+    <div class="container">
+        <div class="row">
+            <div class="logo-brand text-center">
+                <div class="col-xs-2 col-sm-1 col-md-1 col-lg-1">
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2">
+                    <img src="/Content/images/logo1.png" class="img-responsive" />
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2">
+                    <img src="/Content/images/logo2.png" class="img-responsive" />
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2">
+                    <img src="/Content/images/logo3.png" class="img-responsive" />
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2">
+                    <img src="/Content/images/logo4.png" class="img-responsive" />
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2">
+                    <img src="/Content/images/logo5.png" class="img-responsive" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!------------------------------------ end logoHome-class ----------------------------------->
+
+<!-- /Footer
+=================================-->
+<footer>
+    <div class="footer-info">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6 col-md-4 col-lg-4">
+                    <div class="footer-boxs">
+                        <h3>AUTO HOUSE MOTORS</h3>
+
+                            <p class="address-class">
+                                <img src="/Content/images/location-icon.png" />
+                                <a href="https://goo.gl/maps/tE6BVrGsKeJ2" target="_blank">
+                                725 Heidelberg Road
+, <br />
+                                    Alphington VIC 3078
+                                </a>
+                            </p>
+                            <p class="phone-class">
+								<img src="/Content/images/phone-icon.png" />
+								
+								<a href="tel:0418 326 812">0418 326 812</a><br>
+								<a href="tel:0434 630 980">0434 630 980</a>
+							</p>
+                            <p class="email-class"><img src="/Content/images/email-icon.png" /><a href="mailto:sales@autohousemotors.com.au">sales@autohousemotors.com.au</a></p>
+                        <p style="margin-bottom: 0px; line-height:2.4;"><img src="/Content/images/hours-icon.png" />Trading hours:</p>
+                        <div class="hours-class-footer">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="width-class">Monday - Friday:</td>
+                                        <td>8:30AM - 5:00PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="width-class">Saturday :</td>
+                                        <td>8:30AM - 2:30PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="width-class">Sunday :</td>
+                                        <td>Closed</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="img-vacc"><img src="/Content/images/vacc-img.jpg" /></p>                   
+
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-8 col-lg-8">                    
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.3997031870726!2d145.02813721578676!3d-37.78067157975843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad643f5a38b357f%3A0xe2c436bfde043b16!2sAutohouse+motors!5e0!3m2!1sen!2s!4v1486035048203" width="100%" height="340" frameborder="0" style="border:0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>        
+    </div>
+    <div class="footer-copyright text-center">        
+        <p><a href="/">Home</a> / <a href="/Used-Cars-For-Sale">Used Cars For Sale</a> / <a href="/Finance">Finance</a> / <a href="/Warranty">Warranty</a> / <a href="/Sell-Your-Car">Sell Your Car</a> / <a href="/Contact-Us">Contact Us</a></p>
+        <p>Copyright 2026 by <b>Auto House Motors</b> | <a href="/Privacy-Policy">Privacy Policy</a> / <a href="/Sitemap">Sitemap</a></p>
+    </div>
+</footer>
+
+<p id="btnTopPages">
+    <a href="#top">
+        <i class="fa fa-angle-up"></i>
+        <span>Top</span>
+    </a>
+</p>
+
+<script language="javascript" type="text/javascript">
+
+    $(document).ready(function () {
+        // hide #btnTopPages first
+        $("#btnTopPages").hide();
+
+        // fade in #btnTopPages
+        $(function () {
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 100) {
+                    $('#btnTopPages').fadeIn();
+                } else {
+                    $('#btnTopPages').fadeOut();
+                }
+
+                //if ($(this).scrollTop() > 50) {
+                if ($(".header").offset().top > 100) {
+                    $(".navbar-fixed-top").addClass("top-nav-collapse");
+                } else {
+                    $(".navbar-fixed-top").removeClass("top-nav-collapse");
+                }
+            });
+
+            // scroll body to 0px on click
+            $('#btnTopPages a').click(function () {
+                $('body,html').animate({
+                    scrollTop: 0
+                }, 800);
+                return false;
+            });
+        });
+
+    });
+</script>
+   
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-92798668-1', 'auto');
+  ga('send', 'pageview');
+</script>
+    <script type="text/javascript">
+        $("label.topNav-menu").click(function () {
+            $("body").toggleClass("is-hidden");
+        });
+    </script>
+
+</body>
+</html>

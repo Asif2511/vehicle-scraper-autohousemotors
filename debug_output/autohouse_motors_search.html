@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Alphington Used Car Search – Autohouse Motors.</title>
+    <meta name="description" content="At Autohouse Motors, you will find a selection of quality used cars for sale at affordable price backed by finance and warranty services." />
+    <meta name="keywords" content="used cars, used cars Alphington, quality used cars, used cars for sale, finance, warranty, ford, Mitsubishi, Volkswagen, holden." />    
+
+    <link rel="shortcut icon" href="/Content/images/favicon.ico" type="image/x-icon" />
+    
+    <!-- font -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+
+    <!-- font icon -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css">
+        
+    
+
+           
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.rootUrl = '/';
+    </script>
+    <!--Begin main Libarys js Request -->
+            <script src="/Areas/Stock/Scripts/jquery-1.10.2.js" type="text/javascript" ></script>
+        <script src="/Areas/Stock/Scripts/jquery-ui.js" type="text/javascript" ></script>
+        <script src="/Areas/Stock/Scripts/jquery.ui.touch-punch.min.js" type="text/javascript"></script>
+    <script src="/Areas/Stock/Scripts/jquery.min.validationEngine-en.js"   type="text/javascript" ></script>
+    <script src="/Areas/Stock/Scripts/jquery.min.validationEngine.js" type="text/javascript" ></script>
+    <script src="/Areas/Stock/Scripts/LoadDataByAjax/ProccessAjax.js" type="text/javascript"></script>
+    <!-- http://bob.ippoli.to/archives/2006/01/06/in-development-flashticle/
+http://worldhousefinder.com/?p=112318
+ -->
+<!-- Begin vu 2014-17-04 Proccess loading captcha -->
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".LoopFromMail").each(function () {
+            var ID_FROM_MAIL = $(this).attr("id");
+            LoadCaptcha(ID_FROM_MAIL);
+        });
+    });
+    function LoadCaptcha(ID_FROM_MAIL) {
+        var sUrlAjax = document.getElementById("hidenUri").value + '/FromStock/GetCaptchaOne';
+        $.ajax({
+            url: sUrlAjax,
+            type: "GET",
+            dataType: "jsonp",
+            //crossDomain: true,
+            cache: false,
+            jsonp: "callback",
+            success: function (result) {
+                $("#" + ID_FROM_MAIL + " #captchaID").val(result[1].value);
+                $("#" + ID_FROM_MAIL + " #images img").remove();
+                var sUrlImageCaptcha = result[2].value.toLowerCase();
+                sUrlImageCaptcha = sUrlImageCaptcha.replace("http:", "");
+                sUrlImageCaptcha = sUrlImageCaptcha.replace("https:", "");
+                //                if (document.getElementById("hidenUri").value.indexOf("https:") > -1) {
+                //                    sUrlImageCaptcha = sUrlImageCaptcha.replace("http", "https");
+                //                }
+                $("#" + ID_FROM_MAIL + " #images").html("<img src='" + sUrlImageCaptcha + "' />");
+            }
+        });
+    }
+</script>
+<!-- End vu 2014-17-04 Proccess loading captcha -->
+
+<!--- Begin vu 2014-17-04 Proccess form send email for detail1,2 contact --->
+<script type="text/javascript">
+    
+    function ProccessSendMail(status, form, json, options) {
+        if (status == true) {            
+            var ID_FROM_MAIL = $(form).attr("id");
+            FN_SetValueBodyAndSbuject(ID_FROM_MAIL, options.sFrmTyes)
+            var sUrlAjaxSendMail = document.getElementById("hidenUri").value + '/FromStock/SendMailOne';
+            $.ajax({
+                url: sUrlAjaxSendMail,
+                type: 'POST',
+                data: $('#' + ID_FROM_MAIL).serialize(),
+                dataType: "jsonp",
+                //crossDomain: true,
+                cache: false,
+                jsonp: "callback",
+                success: function (result) {
+
+                    var CheckUrl = $('#' + ID_FROM_MAIL + ' #txt_url').val().trim();
+                    if (CheckUrl != "") {
+                        window.location = $('#' + ID_FROM_MAIL + ' #txt_url').val();
+                        return false;
+                    }
+                    else {
+                        //$(form).find("#hidden-ss-field").val()
+                        var sIdElementSuccess = "#id-infor-sent-email-successful" + (options.sFrmTyes == "FrmDetailTen" || options.sFrmTyes == "FrmDetailTen-BulkOfferList" ? "-" + ID_FROM_MAIL : "");                        
+                        if (typeof ($(form).find("#hidden-ss-field").val()) != "undefined") {
+                            idss = $(form).find("#hidden-ss-field").val();
+                        }
+                        var txt_sign = $('#' + ID_FROM_MAIL + ' #txt_sign').val();
+                        $(sIdElementSuccess).html("<strong>We have received your enquiry and will be in touch with you shortly.</strong><br /><br />Regards,<br />The team at " + txt_sign);
+                        $("#" + ID_FROM_MAIL).hide();
+                        $(sIdElementSuccess).show();
+                        //$('#text-header-popup').html("Thank You");
+                        //$('#text-content-popup').html("<strong>We have received your enquiry and will be in touch with you shortly.</strong><br /><br />Regards,<br />The team at " + txt_sign);
+                        //$('#btnPopupSubmitFrm').click();
+                        //$('#' + ID_FROM_MAIL + ' #btnSendMail').prop('disabled', false);
+                        //$('#' + ID_FROM_MAIL + ' #your_name').val("");
+                        //$('#' + ID_FROM_MAIL + ' #your_phone').val("");
+                        //$('#' + ID_FROM_MAIL + ' #first_name').val("");
+                        //$('#' + ID_FROM_MAIL + ' #last_name').val("");
+                        //$('#' + ID_FROM_MAIL + ' #inputMake').val("");
+                        //$('#' + ID_FROM_MAIL + ' #inputModel').val("");
+                        //$('#' + ID_FROM_MAIL + ' #txt_from').val("");
+                        //$('#' + ID_FROM_MAIL + ' #messenger').val("");
+                        //$('#' + ID_FROM_MAIL + ' #captchaCode').val("");
+                        //$('#' + ID_FROM_MAIL + ' #images img').remove();
+                        //LoadCaptcha(ID_FROM_MAIL);
+                    }
+                } //ss
+            });        //ajax            
+        }
+    }
+    $(document).ready(function () {
+
+        var sUrlAjaxSendMail_Contacts = $('#hidenUri').length > 0 ? $('#hidenUri').val() + '/FromStock/ValidationBeforeSendMailOne' : '/FromStock/ValidationBeforeSendMailOne';
+
+        //begin tan 20161101
+        $("#FromMail-Ask-A-Question").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmAskAQuestion"
+        });
+        //end tan 20161101
+
+        $("#FromMail-Make-Enquiry").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailOneTwo"
+        });
+        $("#FromMail-ContactUS").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmContactUS"
+        });
+        $("#FromMail-GeneralEnquiry").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "GeneralEnquiry"
+        });
+        $("#FromMail-Make-Enquiry-Three").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailThree"
+        });
+        // begin Tan 20170412
+        $("#FromMail-Make-Enquiry-Four").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailFour"
+        });
+        // end Tan 20170412
+
+        //*** begin nhan 2014.07.02
+        $("#FromMail-SendFriend").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmSendFirend"
+        });
+
+        //*** end nhan 2014.07.02
+
+        //*** Minh :: 2016Mar03 :: validate from mail for Detail 10 begin***
+        $("#FromMail-BuyItNow").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailTen"
+        });
+        $("#FromMail-MakeAnOffer").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailTen"
+        });
+        $("#FromMail-BulkOfferList").validationEngine({
+            ajaxFormValidation: true,
+            ajaxFormValidationURL: sUrlAjaxSendMail_Contacts,
+            onAjaxFormComplete: ProccessSendMail,
+            scroll: true,
+            dataType: "html",
+            sFrmTyes: "FrmDetailTen-BulkOfferList"
+        });
+        //*** Minh :: 2016Mar03 :: validate from mail for Detail 10 begin***
+    })
+    
+ 
+    //*** End vu 2014-04-17  proccess datail one two email ***//
+    //*** Begin 2014-04-17 Set Value for body and subject ***//
+    function FN_SetValueBodyAndSbuject(ID_FROM_MAIL, sFrmTyes) {
+        var txt_Message = $('#' + ID_FROM_MAIL + ' #txt_Message').val();
+        var your_name = $('#' + ID_FROM_MAIL + ' #your_name').val();
+        var your_phone = $('#' + ID_FROM_MAIL + ' #your_phone').val();
+        var your_mss = $('#' + ID_FROM_MAIL + ' #messenger').val();
+        var captchaCode = $('#' + ID_FROM_MAIL + ' #captchaCode').val();
+        var txt_from = $('#' + ID_FROM_MAIL + ' #txt_from').val();
+        //*** begin nhan 2014.07.02
+        var friend_name = $('#' + ID_FROM_MAIL + ' #friend_name').val();
+        var friend_mail = $('#' + ID_FROM_MAIL + ' #friend_mail').val();
+
+        //*** end nhan 2014.07.02
+        //var txt_subject = $('#' + ID_FROM_MAIL + ' #txt_subject').val();
+        switch (sFrmTyes) {
+            //*** begin tan 2016.11.01 
+            case "FrmAskAQuestion":
+                var id_subject = $('#id_subject').val();
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val(id_subject);  //subject
+                var id_vehicle = $('#id_vehicle').val(); //model
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br>" + "<br> Your Question/Enquiry: " + your_mss + "");
+                break;
+            //*** end tan 2016.11.01
+            
+            case "FrmDetailOneTwo":
+                var id_subject = $('#id_subject').val();
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val(id_subject);  //subject
+                var id_vehicle = $('#id_vehicle').val(); //model
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br>" + "<br> Comments: " + your_mss + "");
+                break;
+            case "FrmSendFirend":
+                var txt_userName = $('#' + ID_FROM_MAIL + ' #your_name').val();
+                //var txt_userEmail = $('#' + ID_FROM_MAIL + ' #txt_from').val();
+                var txt_friendName = $('#' + ID_FROM_MAIL + ' #friend_name').val();
+                //var txt_friendEmail = $('#' + ID_FROM_MAIL + ' #friend_email').val();
+                var txt_content = $('#' + ID_FROM_MAIL + ' #messenger').val();
+                var txt_url = $('#' + ID_FROM_MAIL + ' #txt_Message').val();
+                var txt_nameCopany = $('#' + ID_FROM_MAIL + ' #txt_sign').val();
+                $('#' + ID_FROM_MAIL + " #emailTo").val($("#" + ID_FROM_MAIL + " #friend_email").val());
+                $('#' + ID_FROM_MAIL + " #emailcc").val($("#" + ID_FROM_MAIL + " #txt_from").val());
+                $('#' + ID_FROM_MAIL + " #txt_subject").val("Hi " + txt_friendName + " I thought you might like this vehicle");
+                $('#' + ID_FROM_MAIL + ' #body').val("Hi " + txt_friendName + "<br></br><br></br>I was looking at vehicles on the " + txt_nameCopany + " website and thought you might like this one.<br></br>" + txt_content + "<br><br>Click on the link to view:<br></br>" + txt_url + "<br><br>Regards,<br><br>" + txt_userName);
+                break;
+            case "FrmDetailThree":
+                var txt_Suburb = $('#' + ID_FROM_MAIL + ' #txt_Suburb').val();
+                var txt_Postcode = $('#' + ID_FROM_MAIL + ' #txt_Postcode').val();
+                var txt_hiddenFlag = $('#' + ID_FROM_MAIL + ' #id-hidden-flag-send-mail').val();
+                var txt_Make = $('#' + ID_FROM_MAIL + ' #txt_Make').val();
+                var txt_Model = $('#' + ID_FROM_MAIL + ' #txt_Model').val();
+                var txt_Year = $('#' + ID_FROM_MAIL + ' #txt_Year').val();
+                var txt_Kms = $('#' + ID_FROM_MAIL + ' #txt_Kms').val();
+                var id_subject = $('#id_subject').val();
+                var id_validate_stype = $('#txt_validate_stype').val();
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val(id_subject);  //subject
+                var id_vehicle = $('#id_vehicle').val(); //model
+                if (txt_hiddenFlag == "frmhide" && id_validate_stype != "tractor") {
+                    $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Suburb: " + txt_Suburb + "<br> Postcode: " + txt_Postcode + "<br>" + "<br> Comments: " + your_mss + "");
+                }
+                else if (id_validate_stype == "tractor") {
+                    $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + txt_Postcode + "<br>" + "<br> Comments: " + your_mss + "<br>");
+                }
+                else {
+                    if (typeof (txt_Make) != "undefined" && typeof (txt_Make) != "undefined" && typeof (txt_Model) != "undefined" && typeof (txt_Year) != "undefined" && typeof (txt_Kms) != "undefined") {
+                        $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Suburb: " + txt_Suburb + "<br> Postcode: " + txt_Postcode + "<br>" + "<br> Comments: " + your_mss + "<br>" + "<br> Make: " + txt_Make + "<br> Model: " + txt_Model + "<br> Year: " + txt_Year + "<br> Kms: " + txt_Kms + "");
+                    } 
+                    else {
+                        $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Suburb: " + txt_Suburb + "<br> Postcode: " + txt_Postcode + "<br>" + "<br> Comments: " + your_mss );
+                    }
+
+                }
+                break;
+
+            // tan begin 20170412
+            case "FrmDetailFour":
+                var txt_OfferAmount = $('#' + ID_FROM_MAIL + ' #txt_OfferAmount').val();
+                var ckb_finance = document.getElementById("ckb_finance").checked ? "YES" : "NO";
+                var txt_hiddenFlag = $('#' + ID_FROM_MAIL + ' #id-hidden-flag-send-mail').val();
+                var txt_Make = $('#' + ID_FROM_MAIL + ' #txt_Make').val();
+                var txt_Model = $('#' + ID_FROM_MAIL + ' #txt_Model').val();
+                var txt_Year = $('#' + ID_FROM_MAIL + ' #txt_Year').val();
+                var txt_Kms = $('#' + ID_FROM_MAIL + ' #txt_Kms').val();
+                var id_subject = $('#id_subject').val();
+                var id_validate_stype = $('#txt_validate_stype').val();
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val(id_subject);  //subject
+                var id_vehicle = $('#id_vehicle').val(); //model
+                if (typeof (txt_Make) != "undefined" && typeof (txt_Make) != "undefined" && typeof (txt_Model) != "undefined" && typeof (txt_Year) != "undefined" && typeof (txt_Kms) != "undefined") {
+                    $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Offer Amount: " + txt_OfferAmount + "<br> Do You Need Finance? " + ckb_finance + "<br>" + "<br> Comments: " + your_mss + "<br>" + "<br> Make: " + txt_Make + "<br> Model: " + txt_Model + "<br> Year: " + txt_Year + "<br> Kms: " + txt_Kms + "");
+                }
+                else {
+                    $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + id_vehicle + "<br><br>Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Offer Amount: " + txt_OfferAmount + "<br> Do You Need Finance? " + ckb_finance + "<br>" + "<br> Comments: " + your_mss);
+                }
+                break;
+            // tan end 20170412
+
+            case "GeneralEnquiry":
+                var radio_button = $('input:radio[name=radio]:checked').val();
+                var address_name = $('#' + ID_FROM_MAIL + ' #address_name').val();
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br> Name: " + your_name + "<br> Address: " + address_name + "<br> Email: " + txt_from + "<br> Phone: " + your_phone + "<br>Type of Service: " + radio_button + "<br> Comments & Details: " + your_mss + "");
+                break;
+            case "FrmDetailTen":
+                var sDealershipName = $('#' + ID_FROM_MAIL + ' #dealership_name').val();
+                var sEmail = $('#' + ID_FROM_MAIL + ' #email').val();
+                var sOffer = $('#' + ID_FROM_MAIL + ' #offer').length > 0 ? $('#' + ID_FROM_MAIL + ' #offer').val() : "";
+                sOffer = sOffer != "" ? "<br> Offer " + sOffer : "";
+                var sVehicleInfo = $('#id_vehicle').val(); //*** vehicle-info. ex: Stock Number:5964 <br />Vehicle: 2012 GREAT WALL X240 CC6461KY MY12 ***
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val($('#id_subject').val());  //subject
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br>" + sVehicleInfo + "<br><br> Dealership Name: " + sDealershipName + "<br> Email: " + sEmail + "<br> Phone: " + your_phone + sOffer);
+                break;
+            case "FrmDetailTen-BulkOfferList":
+                var sDealershipName = $('#' + ID_FROM_MAIL + ' #dealership_name_modal').val();
+                var sEmail = $('#' + ID_FROM_MAIL + ' #email_modal').val();
+                var sOffer = $('#' + ID_FROM_MAIL + ' #offer_modal').val();
+
+                var localStorageBulkOffer = localStorage.getItem("veh_bulk_offer_lift");
+                var aVehBulkOffer = JSON.parse(localStorageBulkOffer);
+                var sVehBulkOffer = "<br>";
+                $.each(aVehBulkOffer, function (index, item) {
+                    var sOfferItem = $('.col-group-item-' + (index + 1)).find("div input").val();
+                    sVehBulkOffer += "<br>" + (index + 1) + ". " + item + "<br> Offer: " + sOfferItem;
+                });
+                $('#' + ID_FROM_MAIL + ' #txt_subject').val($('#id_subject').val());  //subject
+                //$('#' + ID_FROM_MAIL + ' #body').val(txt_Message + sVehBulkOffer + "<br><br> Dealership Name: " + sDealershipName + "<br> Email: " + sEmail + "<br> Offer: " + sOffer);
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + sVehBulkOffer + "<br><br> Dealership Name: " + sDealershipName + "<br> Email: " + sEmail);
+                break;
+            default:
+                $('#' + ID_FROM_MAIL + ' #body').val(txt_Message + "<br><br> Enquirer: " + your_name + "<br> Phone Number: " + your_phone + "<br> Email Address: " + txt_from + "<br> Comments: " + your_mss + "");
+                break;
+        }
+        
+    }
+    //*** End 2014-04-17 Set Value for body and subject ***//
+</script>
+<!--- End vu 2014-17-04 Proccess form send email for detail1,2 contact --->
+
+<!--- Begin vu 2014-04-17 form mail Finance --->
+<script type="text/javascript">
+    function Onclick_Submit_Finance(ID_FROM_MAIL, AgreeDisclaimer) {
+        //alert("bbbb" + ID_FROM_MAIL);
+        if (document.getElementById('AgreeDisclaimer').checked == false) {
+            alert("please check before proceeding");
+        }
+        else{
+            $('.cl-control-second-applicant3').html("");
+            var blCheckFrom = $('#' + ID_FROM_MAIL).validationEngine('validate');
+            if (blCheckFrom) {
+                var vehicle_info = $('#' + ID_FROM_MAIL + ' #vehicle_info').val();
+                var txt_Message = $('#' + ID_FROM_MAIL + ' #txt_Message').val();
+                var first_name = $('#' + ID_FROM_MAIL + ' #first_name').val();
+                var middle_name = $('#' + ID_FROM_MAIL + ' #middle_name').val();
+                var last_name = $('#' + ID_FROM_MAIL + ' #last_name').val();
+                var date_of_birth = $('#' + ID_FROM_MAIL + ' #date_of_birth').val();
+                var email_address = $('#' + ID_FROM_MAIL + ' #email_address').val();
+                var home_phone = $('#' + ID_FROM_MAIL + ' #home_phone').val();
+                var work_phone = $('#' + ID_FROM_MAIL + ' #work_phone').val();
+                var mobile = $('#' + ID_FROM_MAIL + ' #mobile').val();
+                var address = $('#' + ID_FROM_MAIL + ' #address').val();
+                var suburb = $('#' + ID_FROM_MAIL + ' #suburb').val();
+                var state = $('#' + ID_FROM_MAIL + ' #state').val();
+                var postcode = $('#' + ID_FROM_MAIL + ' #postcode').val();
+                var license_number = $('#' + ID_FROM_MAIL + ' #license_number').val();
+                var marital_status = $('#' + ID_FROM_MAIL + ' #marital_status').val();
+                var property_status = $('#' + ID_FROM_MAIL + ' #property_status').val();
+                var dependants = $('#' + ID_FROM_MAIL + ' #dependants').val();
+
+                var current_employment_type = $('#' + ID_FROM_MAIL + ' #current_employment_type').val();
+                var weekly_income = $('#' + ID_FROM_MAIL + ' #weekly_income').val();
+                var length_of_current_employment = $('#' + ID_FROM_MAIL + ' #length_of_current_employment').val();
+                var credit_status = $('#' + ID_FROM_MAIL + ' #credit_status').val();
+
+                //                 var dependants = $('#' + ID_FROM_MAIL + ' #dependants').val();
+
+                var loan_amount = $('#' + ID_FROM_MAIL + ' #loan_amount').val();
+                var vehicle_information = $('#' + ID_FROM_MAIL + ' #vehicle_information').val();
+
+                var captchaCode = $('#' + ID_FROM_MAIL + ' #captchaCode').val();
+                var txt_from = $('#' + ID_FROM_MAIL + ' #txt_from').val();
+                var txt_subject = $('#' + ID_FROM_MAIL + ' #txt_subject').val();
+
+                //from two
+                var frm2_first_name = $('#' + ID_FROM_MAIL + ' #frm2_first_name').val();
+                var frm2_middle_name = $('#' + ID_FROM_MAIL + ' #frm2_middle_name').val();
+                var frm2_last_name = $('#' + ID_FROM_MAIL + ' #frm2_last_name').val();
+                var frm2_date_of_birth = $('#' + ID_FROM_MAIL + ' #frm2_date_of_birth').val();
+                var frm2_email_address = $('#' + ID_FROM_MAIL + ' #frm2_email_address').val();
+                var frm2_home_phone = $('#' + ID_FROM_MAIL + ' #frm2_home_phone').val();
+                var frm2_work_phone = $('#' + ID_FROM_MAIL + ' #frm2_work_phone').val();
+                var frm2_mobile = $('#' + ID_FROM_MAIL + ' #frm2_mobile').val();
+                var frm2_address = $('#' + ID_FROM_MAIL + ' #frm2_address').val();
+                var frm2_suburb = $('#' + ID_FROM_MAIL + ' #frm2_suburb').val();
+                var frm2_state = $('#' + ID_FROM_MAIL + ' #frm2_state').val();
+                var frm2_postcode = $('#' + ID_FROM_MAIL + ' #frm2_postcode').val();
+                var frm2_license_number = $('#' + ID_FROM_MAIL + ' #frm2_license_number').val();
+                var frm2_marital_status = $('#' + ID_FROM_MAIL + ' #frm2_marital_status').val();
+                var frm2_property_status = $('#' + ID_FROM_MAIL + ' #frm2_property_status').val();
+                var frm2_dependants = $('#' + ID_FROM_MAIL + ' #frm2_dependants').val();
+
+                var frm2_current_employment_type = $('#' + ID_FROM_MAIL + ' #frm2_current_employment_type').val();
+                var frm2_weekly_income = $('#' + ID_FROM_MAIL + ' #frm2_weekly_income').val();
+                var frm2_length_of_current_employment = $('#' + ID_FROM_MAIL + ' #frm2_length_of_current_employment').val();
+                var frm2_credit_status = $('#' + ID_FROM_MAIL + ' #frm2_credit_status').val();
+                var sInfoFromTwo = "";
+                //frm2_first_name
+                if (typeof ($('#frm2_first_name').val()) != "undefined") {
+                    //alert($('#frm2_first_name').val());
+                    sInfoFromTwo = "<br><br><b>Applicant Information - Applicant 2:</b>" +
+                                                      "<br> First name: " + frm2_first_name +
+                                                      "<br> Middle name: " + frm2_middle_name +
+                                                      "<br> Last name: " + frm2_last_name +
+                                                      "<br> Date of birth: " + frm2_date_of_birth +
+                                                      "<br> Email address: " + frm2_email_address +
+                                                      "<br> Home phone: " + frm2_home_phone +
+                                                      "<br> Work phone: " + frm2_work_phone +
+                                                      "<br> Mobile: " + frm2_mobile +
+                                                      "<br> Address: " + frm2_address +
+                                                      "<br> Suburb: " + frm2_suburb +
+                                                      "<br> State: " + frm2_state +
+                                                      "<br> Postcode: " + frm2_postcode +
+                                                      "<br> License number: " + frm2_license_number +
+                                                      "<br> Marital status: " + frm2_marital_status +
+                                                      "<br> Property status: " + frm2_property_status +
+                                                      "<br> Dependants: " + frm2_dependants +
+
+                                                      "<br><br><b>Employment and Credit History - Applicant 2:</b>" +
+                                                      "<br> Current employment type: " + frm2_current_employment_type +
+                                                      "<br> Weekly income: " + frm2_weekly_income +
+                                                      "<br> Length of current employment: " + frm2_length_of_current_employment +
+                                                      "<br> Credit status: " + frm2_credit_status + "";
+                }
+                //alert(sInfoFromTwo);
+                //////////////end
+                var sInfoFromOne = txt_Message + "<br><br>" + vehicle_info + 
+                                                      "<br><b>Applicant Information:</b>" +
+                                                      "<br> First name: " + first_name +
+                                                      "<br> Middle name: " + middle_name +
+                                                      "<br> Last name: " + last_name +
+                                                      "<br> Date of birth: " + date_of_birth +
+                                                      "<br> Email address: " + email_address +
+                                                      "<br> Home phone: " + home_phone +
+                                                      "<br> Work phone: " + work_phone +
+                                                      "<br> Mobile: " + mobile +
+                                                      "<br> Address: " + address +
+                                                      "<br> Suburb: " + suburb +
+                                                      "<br> State: " + state +
+                                                      "<br> Postcode: " + postcode +
+                                                      "<br> License number: " + license_number +
+                                                      "<br> Marital status: " + marital_status +
+                                                      "<br> Property status: " + property_status +
+                                                      "<br> Dependants: " + dependants +
+
+                                                      "<br><br><b>Employment and Credit History:</b>" +
+                                                      "<br> Current employment type: " + current_employment_type +
+                                                      "<br> Weekly income: " + weekly_income +
+                                                      "<br> Length of current employment: " + length_of_current_employment +
+                                                      "<br> Credit status: " + credit_status + " "
+
+                                                      + sInfoFromTwo +
+
+                                                      "<br><br><b>Loan Information:</b>" +
+                                                      "<br> Loan amount: " + loan_amount +
+                                                      "<br> Vehicle information: " + vehicle_information + "";
+
+                $('#' + ID_FROM_MAIL + ' #body').val(sInfoFromOne);
+                ValidateCaptcha(ID_FROM_MAIL);
+            }
+            else { }
+             }
+            return false;
+        }
+
+
+        function funcSecondApplicant(e) {
+
+            if (e.value == "YES") {
+                var sFlagClick = $('#LoadFormTwo').attr("flagClick");
+                if (sFlagClick != "YES") {
+                    $('#LoadFormTwo').attr("flagClick", "YES");
+
+                    $('#LoadFormTwo').append('<div id="removefrom">'
+                    //
+                    + '<h4 class="lighter-blue">Applicant Information 2</h4>'
+                    + '<div class="row">'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_first_name">First name*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_first_name" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_middle_name">Middle name</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_middle_name" placeholder="" class="form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_last_name">Last name*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_last_name" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_date_of_birth">Date of birth (DD/MM/YYYY)*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_date_of_birth" placeholder="" class="validate[required,funcCall[DateFormat]] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_email_address">Email address*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_email_address" placeholder="" name ="from" class="validate[required,custom[email]] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_home_phone">Home phone*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_home_phone" placeholder="" class="validate[required,custom[onlyNumber]] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_work_phone">Work phone*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_work_phone" placeholder="" class="validate[required,custom[onlyNumber]] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_mobile">Mobile*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_mobile" placeholder="" class="validate[required,custom[onlyNumber]] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_address">Address*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_address" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_suburb">Suburb*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_suburb" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_state">State*</label>'
+                    + '<div class="controls">'
+                    + '<select id="frm2_state" class="form-control">'
+                    + '<option value="">Select...</option>'
+                    + '<option value="QLD">QLD</option>'
+                    + '<option value="NSW">NSW</option>'
+                    + '<option value="VIC">VIC</option>'
+                    + '<option value="SA">SA</option>'
+                    + '<option value="WA">WA</option>'
+                    + '<option value="NT">NT</option>'
+                    + '<option value="ACT">ACT</option>'
+                    + '<option value="TAS">TAS</option>'
+                    + '</select>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_postcode">Postcode*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_postcode" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_license_number">License number</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_license_number" placeholder="" class="form-control">'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_marital_status">Marital status</label>'
+                    + '<div class="controls">'
+                    + '<select id="frm2_marital_status" class="form-control">'
+                    + '<option value="">Select...</option>'
+                    + '<option value="Single">Single</option>'
+                    + '<option value="Married">Married</option>'
+                    + '<option value="Defacto">Defacto</option>'
+                    + '</select>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_property_status">Property status</label>'
+                    + '<div class="controls">'
+                    + '<select id="frm2_property_status" class="form-control">'
+                    + '<option value="">Select...</option>'
+                    + '<option value="Boarding">Boarding</option>'
+                    + '<option value="Renting">Renting</option>'
+                    + '<option value="Buying">Buying</option>'
+                    + '<option value="Other">Other</option>'
+                    + '</select>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_dependants">Dependants</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_dependants" placeholder="Dependants" class="form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '</div>'
+                    //
+                    + '<div style="clear:both;"></div><br />'
+                    + '<h4>Employment and Credit History 2</h4>'
+                    + '<div class="row">'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_current_employment_type">Current employment type</label>'
+                    + '<div class="controls">'
+                    + '<select id="frm2_current_employment_type" class="form-control">'
+                    + '<option value="">Select...</option>'
+                    + '<option value="Casual">Casual</option>'
+                    + '<option value="Part Time">Part Time</option>'
+                    + '<option value="Full Time">Full Time</option>'
+                    + '<option value="Benefits">Benefits</option>'
+                    + '</select>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_weekly_income">Weekly income</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_weekly_income" placeholder="" class="form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_length_of_current_employment">Length of current employment*</label>'
+                    + '<div class="controls">'
+                    + '<input type="text" id="frm2_length_of_current_employment" placeholder="" class="validate[required] textbox_calc form-control">'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">'
+                    + '<label class="control-label" for="frm2_credit_status">Credit status</label>'
+                    + '<div class="controls">'
+                    + '<select id="frm2_credit_status" class="form-control">'
+                    + '<option value="">Select...</option>'
+                    + '<option value="Excellent">Excellent</option>'
+                    + '<option value="Good">Good</option>'
+                    + '<option value="Average">Average</option>'
+                    + '<option value="Known Default">Known Default</option>'
+                    + '<option value="Court Judgement">Court Judgement</option>'
+                    + '<option value="Bankruptcy">Bankruptcy</option>'
+                    + '</select>'
+                    + '</div>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div style="clear:both;"></div><br />'
+                    //
+                 + '</div>');
+                }
+            } else {
+                $('#removefrom').remove();
+                $('#LoadFormTwo').attr("flagClick", "NO");
+            }
+        }
+
+        function DateFormat(field, rules, i, options) {
+            var regex = /^(0?[1-9]|[12][0-9]|3[01])[\/\-](0?[1-9]|1[012])[\/\-]\d{4}$/;
+            if (!regex.test(field.val())) {
+                return "Please enter date in dd/MM/yyyy format."
+            }
+        }
+    
+</script>
+<!--- End vu 2014-04-17 form mail Finance --->
+
+<!--- Begin 2014-04-07 will remove it  Method validate Captcha --->
+<script type="text/javascript">
+function ValidateCaptcha(ID_FROM_MAIL) {
+        var txt_sign = $('#' + ID_FROM_MAIL + ' #txt_sign').val();
+        var sUrl = $('#' + ID_FROM_MAIL + ' #txt_url').val();
+        var sCaptchaID = $("#" + ID_FROM_MAIL + " #captchaID").val();
+        var sCaptchaCode = $("#" + ID_FROM_MAIL + " #captchaCode").val();
+        var sData = sCaptchaID + "," + sCaptchaCode;
+        var sUrlAjax = document.getElementById("hidenUri").value + '/FromStock/ValidateCaptchaOne';
+        $.ajax({
+            url: sUrlAjax,
+            type: "GET",
+            async: false,
+            data: { "sData": sData },
+            dataType: "jsonp",
+            //crossDomain: true,
+            cache: false,
+            jsonp: "callback",
+            beforeSend: function () {
+                $('#' + ID_FROM_MAIL + ' #btnSendMail').prop('disabled', true);
+            },
+            success: function (data) {
+                if (data) {
+                    var sUrlAjaxSendMail = document.getElementById("hidenUri").value + '/FromStock/SendMailOne';
+                    $.ajax({
+                        url: sUrlAjaxSendMail,
+                        type: 'POST',
+                        data: $('#' + ID_FROM_MAIL).serialize(),
+                        dataType: "jsonp",
+                        //crossDomain: true,
+                        cache: false,
+                        jsonp: "callback",
+                        success: function (result) {
+                            var CheckUrl = $('#' + ID_FROM_MAIL + ' #txt_url').val().trim();
+                            if (CheckUrl != "") {
+                                window.location = $('#' + ID_FROM_MAIL + ' #txt_url').val();
+                                return false;
+                            } else {
+                                    $('#text-header-popup').html("Thank You");
+                                    $('#text-content-popup').html("<strong>We have received your enquiry and will be in touch with you shortly.</strong><br /><br />Regards,<br />The team at " + txt_sign);
+                                    $('#btnPopupSubmitFrm').click();
+                                $('#' + ID_FROM_MAIL + ' #btnSendMail').prop('disabled', false);
+                                $('#' + ID_FROM_MAIL + ' #your_name').val("");
+                                $('#' + ID_FROM_MAIL + ' #your_phone').val("");
+                                $('#' + ID_FROM_MAIL + ' #first_name').val("");
+                                $('#' + ID_FROM_MAIL + ' #last_name').val("");
+                                $('#' + ID_FROM_MAIL + ' #inputMake').val("");
+                                $('#' + ID_FROM_MAIL + ' #inputModel').val("");
+                                $('#' + ID_FROM_MAIL + ' #txt_from').val("");
+                                $('#' + ID_FROM_MAIL + ' #messenger').val("");
+                                $('#' + ID_FROM_MAIL + ' #captchaCode').val("");
+                                $('#' + ID_FROM_MAIL + ' #images img').remove();
+                                LoadCaptcha(ID_FROM_MAIL);
+                            }
+                        } //ss
+                    }); //ajax
+                } else {
+                    $('#text-header-popup').html("Error Captcha");
+                    $('#text-content-popup').html("<strong>Security code did not match</strong><br />");
+                    $('#btnPopupSubmitFrm').click();
+                    $('#' + ID_FROM_MAIL + ' #btnSendMail').prop('disabled', false);
+                    $('#' + ID_FROM_MAIL + ' #captchaCode').val("");
+                    $('#' + ID_FROM_MAIL + ' #images img').remove();
+                    LoadCaptcha(ID_FROM_MAIL);
+                }
+            }
+        });
+    }
+</script>
+<!--- End Method validate Captcha --->
+<script>
+   
+</script>
+    <script type="text/javascript">
+        function GetData(DealerNo, PageSize, iPageNumber, FilterType, FilterNoPhoto) {
+            var oData = null;
+            $.ajax({
+                type: 'GET',
+                url: '/GetStockVH/GetData',
+                async: false,
+                data: {
+                    DealerNo: DealerNo,
+                    PageSize: PageSize,
+                    iPageNumber: iPageNumber,
+                    FilterType: FilterType,
+                    FilterNoPhoto: FilterNoPhoto
+                },
+                dataType: "json",
+                success: function (data) {
+                    oData = data;
+                }
+            });
+            return oData;
+        }
+
+        function formatPrice(price) {
+            if (price == "" || price == null) {
+                return 0;
+            } else {
+
+                var iVal = (parseFloat(price)).toFixed(0); // convert integers(1.234) to float(1.23)
+                var sPrice = iVal.split('.');
+                var rxSplit = new RegExp('([0-9])([0-9][0-9][0-9][,.])');
+                sPrice[0] += '.';
+                do {
+                    sPrice[0] = sPrice[0].replace(rxSplit, '$1,$2');
+                } while (rxSplit.test(sPrice[0]));
+
+                if (sPrice.length > 1) {
+                    sPrice = sPrice.join('');
+                }
+                else {
+                    sPrice = sPrice[0].split('.')[0];
+                }
+                return sPrice;
+            }
+        }
+        function HTMLEncode(str) {
+            var el = document.createElement("div");
+            el.setAttribute('style', 'display:none;');
+            el.innerHTML = str;
+            s = el.innerHTML;
+            //el.remove();
+            return s;
+        }
+    </script>
+    <!--End main Libarys js Request -->
+    <!--Begin libarys for detail1,3,4,5 -->
+        
+        <link href="/Areas/Stock/Content/JsSlider/styleSlider.css" rel="stylesheet" type="text/css"/>
+     <!--End libarys for detail1,3,4,5 -->
+
+    <!--Begin libarys for detail9 -->
+        
+    <!--End libarys for detail9 -->
+
+    <!-- Begin main Libarys css Request -->
+      <link href="/Areas/Stock/Content/masterAreas.css" rel="stylesheet" type="text/css"/>
+      <link href="/Areas/Stock/Content/icons/linecons/style.css" rel="stylesheet" type="text/css" />
+      <link href='//fonts.googleapis.com/css?family=Roboto:400,400italic,700,700italic,500italic,500,300italic,300' rel='stylesheet' type='text/css'>
+	  <link href='//fonts.googleapis.com/css?family=Mr+Dafoe' rel='stylesheet' type='text/css'>
+    <!-- End main Libarys css Request -->
+    <!--Begin include Bootstrap -->
+        <script src="/Areas/Stock/Scripts/respond.min.js" type="text/javascript" ></script>
+            <script src="/Areas/Stock/Content/bootstrap/js/bootstrap.min.js" type="text/javascript" ></script>                    
+        <script src="/Areas/Stock/Scripts/bootstrap-tabcollapse.js" type="text/javascript"></script>
+        <link href="/Areas/Stock/Scripts/validationEngine.jquery.css" rel="stylesheet" type="text/css"/>
+        <link href="/Areas/Stock/Content/bootstrap/css/bootstrap.css" rel="stylesheet" type="text/css"/>
+        <link href="/Areas/Stock/Content/bootstrap/css/bootstrap-theme.css" rel="stylesheet" type="text/css"/>
+            <link href="/Areas/Stock/Content/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <!--End include Bootstrap -->
+        <link href="/Areas/Stock/Content/cssView/cssView12345.css" rel="stylesheet" type="text/css"/>
+       <link href="/Areas/Stock/Content/cssView/cssView19.css" rel="stylesheet" type="text/css"/> 
+    <link href="/Areas/Stock/Content/cssView/detailsView.css" rel="stylesheet" type="text/css"/>
+     
+    
+
+    <link href="/Content/css/master.css" rel="stylesheet" type="text/css" />
+<!-- Facebook Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '957073931857251');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=957073931857251&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Facebook Pixel Code --></head>
+
+<body>
+    
+
+
+<header class="navbar-fixed-top">
+    <div class="header">
+        
+        <div class="diagonal"></div>
+
+        <div class="info-phone-address">
+            <div class="container">
+                <div class="logo pull-left">                
+                    <a href="/">
+                        <img src="/Content/images/Autohouse-Logo.png" class="img-responsive" />
+                    </a>
+                </div>
+                <div class="info-contact pull-right hidden-xs hidden-sm">
+                        <div class="address-class">
+                            <a href="https://goo.gl/maps/tE6BVrGsKeJ2" target="_blank">
+                                <img src="/Content/images/location-icon.png">
+                                <p> 
+                                    725 Heidelberg Road
+<br />
+                        
+                                    Alphington, VIC, 3078
+                                </p>
+                            </a>
+                        </div>
+                        <div class="phone-class">
+                            
+							
+							<img src="/Content/images/phone-icon.png" style="margin-top: 5px;">
+							<div style="float:left;">
+								<a href="tel:0418 326 812" style="float:left; margin: 0;">
+									<p>0418 326 812</p>
+								</a>
+								<a href="tel:0434 630 980" style="margin: 0;">
+									<p>0434 630 980</p>
+								</a>							
+							</div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        <div class="info-phone-address-mobile visible-xs visible-sm">
+                <div class="info-contact hidden-xs">
+                    <div class="address-class">
+                        <a href="https://goo.gl/maps/tE6BVrGsKeJ2" target="_blank">
+                            <img src="/Content/images/location-icon.png">
+                            <p> 
+                                725 Heidelberg Road
+<br />
+                        
+                                Alphington, VIC, 3078
+                            </p>
+                        </a>
+                    </div>
+                    <div class="phone-class">
+                        
+						<img src="/Content/images/phone-icon.png" style="margin-top: 5px;">
+						<div style="float:left;">
+							<a href="tel:0418 326 812" style="float:left; margin: 0;">
+								<p>0418 326 812</p>
+							</a>
+							<a href="tel:0434 630 980" style="margin: 0;">
+								<p>0434 630 980</p>
+							</a>							
+						</div>
+                    </div>
+                </div>
+                <div class="info-contact-showMobile visible-xs">                            
+                    <a href="https://goo.gl/maps/tE6BVrGsKeJ2" target="_blank">
+                        <img src="/Content/images/location-icon.png">
+                    </a>                            
+                    
+					
+					<a href="tel:0418 326 812">
+                        <img src="/Content/images/phone-icon.png">
+                    </a>
+					<a href="tel:0434 630 980">
+                        <img src="/Content/images/phone-icon.png">
+                    </a>
+                </div>
+        </div>
+        <div class="menu-class">
+            <div class="container">
+                <div class="menu">
+                    <!----------------------------- begin menu desktop ------------------------------->
+                    <div class="menu-desktop hidden-xs">
+                        <ul>                            
+                            <li class=""><a href="/">HOME</a></li>                            
+                            <li class="active"><a href="/Used-Cars-For-Sale">USED CARS FOR SALE</a></li>                            
+                            <li class=""><a href="/Finance">FINANCE</a></li>
+                            <li class=""><a href="/Warranty">WARRANTY</a></li>
+                            <li class=""><a href="/Sell-Your-Car">SELL YOUR CAR</a></li>
+                            <li class=""><a href="/Contact-Us">CONTACT US</a></li>
+                        </ul>
+                    </div>                                       
+                    
+                    <!----------------------------- end menu desktop ------------------------------->
+
+                    <!----------------------------- begin menu mobile ------------------------------->
+                    <div class="menu-mobile visible-xs">
+                        <div class="topNav">
+                            <input type="checkbox" id="js-nav-toggle" class="topNav-toggle">
+                                <div class="topNav-inner">
+                                    <div class="topNav-bannerWrapper" id="js-nav-banner">
+                                        <div class="topNav-bannerInner">
+                                            <div class="topNav-right">
+                                                <label for="js-nav-toggle" class="topNav-menu" id="js-nav-label" tabindex="0">
+                                                    <svg class="topNav-menuIcon" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g stroke="#ffffff" stroke-width="2" stroke-linecap="square"><path class="path-1" d="M3,3 L21,3"></path><path class="path-2" d="M3,12 L21,12"></path><path class="path-3" d="M3,21 L21,21"></path></g></g></svg>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <nav class="mainNav">
+                                        <div class="mainNav-inner">
+                                            <ul class="mainNav-list">
+                                                <li class="mainNav-item ">
+                                                    <a href="/" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">HOME</span>                                        
+                                                    </a>
+                                                </li>
+                                                <li class="mainNav-item active">
+                                                    <a href="/Used-Cars-For-Sale" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">USED CARS FOR SALE</span>                                        
+                                                    </a>
+                                                </li>
+                                                <li class="mainNav-item ">
+                                                    <a href="/Finance" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">FINANCE</span>                                        
+                                                    </a>
+                                                </li>
+                                                <li class="mainNav-item ">
+                                                    <a href="/Warranty" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">WARRANTY</span>                                        
+                                                    </a>
+                                                </li>
+                                                <li class="mainNav-item ">
+                                                    <a href="/Sell-Your-Car" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">SELL YOUR CAR</span>                                        
+                                                    </a>
+                                                </li>
+                                                <li class="mainNav-item ">
+                                                    <a href="/Contact-Us" class="mainNav-link">
+                                                        <span class="mainNav-itemTitle">CONTACT US</span>                                        
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    <!----------------------------- end menu mobile ------------------------------->    
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+    
+<div class="banner">
+    <div class="banner-content banner-stocklist">
+        <div class="container">
+            <div class="box-banner-content">
+                <h1>QUALITY USED CARS AT AFFORDABLE PRICES</h1>
+            </div>
+        </div>
+    </div>    
+</div>
+
+
+
+<div class="container stock-list">
+    <div class="row">
+        
+
+
+<div id="contentJsonp">
+    
+
+    <input type="hidden" value="http://autohousemotors.com.au" id="hidenUri"/>
+    <form action="/Stock/Stocklist/frmStockListView" method="post"><input id="DealerNo" name="DealerNo" type="hidden" value="dealerid:1519" /><input data-val="true" data-val-required="The bJs field is required." id="bJs" name="bJs" type="hidden" value="False" /><input data-val="true" data-val-number="The field PageSize must be a number." data-val-required="The PageSize field is required." id="PageSize" name="PageSize" type="hidden" value="12" /><input id="LinkSeo" name="LinkSeo" type="hidden" value="sl19" /><input data-val="true" data-val-number="The field Step must be a number." data-val-required="The Step field is required." id="Step" name="Step" type="hidden" value="5000" /><input data-val="true" data-val-number="The field MaxPrice must be a number." data-val-required="The MaxPrice field is required." id="MaxPrice" name="MaxPrice" type="hidden" value="40000" /><input id="sDriveaway_price" name="sDriveaway_price" type="hidden" value="$0-$40000" /><input id="sSessionName" name="sSessionName" type="hidden" value="acs" /></form>
+
+    <div style="clear: both;"></div>
+    <div>
+    </div>
+    <div class="section products-list css-view19">
+        <div class="container">
+            <div class="row">
+
+
+<style type="text/css">
+	/*.box-product .image 
+	{
+		background: #3b3b3b;
+		background-position: center center;
+		background-repeat: no-repeat;
+	}
+	.box-product .image.size-fluid {
+		padding-top: 0%;
+		width: 100%;
+	}
+	.box-product .image.scale-fill {
+		background-size: cover;
+	}
+	.box-product .image img {
+		display: none;
+	}*/
+	
+	.box-resize {
+		width: 100%;
+        padding-top: 65%; /* 1:1 Aspect Ratio */
+        position: relative;
+	}
+    .box-resize > .resize-img
+    {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+    }
+	.box-resize > .resize-img > img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        overflow: hidden;
+	}
+</style>
+
+<!-- nhan-->
+<script type="text/javascript">
+
+    function getWeeklyRepayments(p, f, n, i, stocknumber) {
+        p = Number(p); // total price after vehicle cost(1900)  + Finance Fee (1000) - Deposit (30%) * vehicle cost = 2330
+        f = Number(f); // fees
+        n = Number(n); // loanterm (month)
+        i = Number(i); // rate (%)
+
+        var iDec = (i / 1200); //interest rate - using constant of 3.44%
+        // we not need f becaues in p we are calculation it beforw
+        pt = p //+ f //add any additional fees to the price
+        cp1 = Math.pow((1 + iDec), n) - 1; //component 1 - calculate first so the formula is easier to read
+        cp2 = iDec + (iDec / cp1); //component 2
+
+        var repaymentMonthly = cp2 * pt;
+        var repaymentWeekly = (repaymentMonthly * 12) / 52; //convert monthly to weekly
+
+        if (p != "" && p != null) {
+            // console.log(Math.round(repaymentWeekly))
+            $('#application' + stocknumber).text('$' + (isNaN(Math.round(repaymentWeekly)) ? "POA" : Math.round(repaymentWeekly)))
+        } else {
+            return false;
+        }
+        //return (repaymentWeekly);
+    }
+    </script>
+<!-- begin nhan task 1047 check interface mobi -->
+
+<script type="text/javascript">
+    function Fn_SetPrice(price, stocknumber) {
+       // alert("price " + price + " stocknumber " + stocknumber);
+        if (price != "" && price != null) {
+            var payment = doPMTcalculation(Number(price));
+            $('#application' + stocknumber).text('$' + payment.toFixed(2) + '*')
+        } else {
+            return false;
+        }
+  }
+  function doPMTcalculation(price) {
+    var finance, fees, cost;
+    //alert(price);
+    if (price < 5001) {
+        fees = (price * 1) + (150 * 1) + (325 * 1) + (7.40 * 1)
+        
+    } else {
+        fees = (price * 1) + (440 * 1) + (325 * 1) + (7.40 * 1)
+    }
+    
+    finance = ( fees / (( (1*1) - ( (1*1) / Math.pow( ( (1*1) + (0.1495/12)) , 60) ) )/(0.1495/12)) )
+    finance = (finance*12)/52
+    return finance;
+}
+
+    // go to Detail
+    function GoToDetailAreas(sURL) {
+        window.location.href = sURL;
+    }
+
+</script>
+    <div class="col-lg-12">
+        <div class="frm-view19">            
+            
+            <div class="group-search-V8">                
+                <script type="text/javascript">
+    var sUrl=""
+    try{
+        sUrl = document.getElementById("hidenUri").value + '/GetDataJsonp/GetDataDDl';
+    }catch(ex){
+        sUrl = '/GetDataJsonp/GetDataDDl';
+    }     
+    $(document).ready(function () {
+        RebindDDLMake();
+        //*** Minh :: 2015Jun18 :: not use encodeURIComponent in javascript because it have not decode in Controller and not use in event change DDL begin***
+        
+        RebindDDLModel(HTMLEncode('All'), HTMLEncode('All'));
+        RebindDDLBody(HTMLEncode('All'), HTMLEncode('All'));
+        //*** Minh :: 2015Jun18 :: not use encodeURIComponent in javascript because it have not decode in Controller and not use in event change DDL end***
+        
+    })
+    function OnChangeoFromSearch(value) {
+        switch (value.toLowerCase()) {
+            case 'make':
+                RebindDDLModel($("#oFrm_search_sMake").val(), $("#oFrm_search_sModel").val());
+                RebindDDLBody($("#oFrm_search_sMake").val(), $("#oFrm_search_sModel").val());
+                break;
+            case 'model':
+                RebindDDLBody($("#oFrm_search_sMake").val(), $("#oFrm_search_sModel").val());
+                break;
+        }
+
+    }
+    var FilterKeywords = '';
+    FilterKeywords = FilterKeywords.replace("&#39;", "~");
+    function RebindDDLMake() {
+        //var res = str.replace("Microsoft", "W3Schools");
+        $("#oFrm_search_sMake").RebindDataAjax({
+            sUrl: sUrl,
+            DealerNo: 'dealerid:1519',
+            FilterType: 'NEW,USED,DEMO',
+            FilterClass: '',
+            FilterKeywords: FilterKeywords,
+            EnableSoldStock: 'False',
+            FilterNoPhoto: 'False',
+            isUseComplianceYear: 'False',
+            sType: "dropdownlist",
+            Key: "make",
+            Text: "View All Makes",
+            Value: "-1",
+            IdForm: "id-oFrm-search",
+            IdLoading: "Loading-oFrm-search",
+            //Selected: $("#oFrm_search_sMake").val(),
+            Selected: HTMLEncode('All').toUpperCase(),
+            bJs: 'False',
+            FilterBranch: ''
+        });
+    }
+    function RebindDDLModel(ParamsMake, ParamsModel) {
+        //*** begin 2014-04-05 Rebind data dropdownlist model ***
+        $("#oFrm_search_sModel").RebindDataAjax({
+            sUrl: sUrl,
+            DealerNo: 'dealerid:1519',
+            FilterType: 'NEW,USED,DEMO',
+            FilterClass: '',
+            FilterKeywords: FilterKeywords,
+            EnableSoldStock: 'False',
+            FilterNoPhoto: 'False',
+            isUseComplianceYear: 'False',
+            sType: "dropdownlist",
+            Key: "model",
+            ParamsMake: ParamsMake.toUpperCase(),
+            ParamsModel: ParamsModel.toUpperCase(),
+            Text: "View All Models",
+            Value: "-1",
+            IdForm: "id-oFrm-search",
+            IdLoading: "Loading-oFrm-search",
+            //Selected: $("#oFrm_search_sModel").val(),
+            Selected: HTMLEncode('All').toUpperCase(),
+            bJs: 'False',
+            FilterBranch: ''
+        });
+        //*** end 2014-04-05 Rebind data dropdownlist model ***
+    }
+    function RebindDDLBody(ParamsMake, ParamsModel) {
+        //*** begin 2014-04-05 Rebind data dropdownlist body ***
+        $("#oFrm_search_sBody").RebindDataAjax({
+            sUrl: sUrl,
+            DealerNo: 'dealerid:1519',
+            FilterType: 'NEW,USED,DEMO',
+            FilterClass: '',
+            FilterKeywords: FilterKeywords,
+            EnableSoldStock: 'False',
+            FilterNoPhoto: 'False',
+            isUseComplianceYear: 'False',
+            sType: "dropdownlist",
+            Key: "body",
+            ParamsMake: ParamsMake.toUpperCase(),
+            ParamsModel: ParamsModel.toUpperCase(),
+            Text: "View All Types",
+            Value: "-1",
+            IdForm: "id-oFrm-search",
+            IdLoading: "Loading-oFrm-search",
+            Selected: 'All'.toUpperCase(),
+            bJs: 'False',
+            FilterBranch: ''
+        });
+        //*** end 2014-04-05 Rebind data dropdownlist body ***
+    }
+</script>
+<form action="/Stock/Stocklist/frmStockSearch" id="frmsearch5" method="post">    <!-- using Stock Models -->
+
+<!-- General use -->
+<input id="sStockType" name="sStockType" type="hidden" value="view19" />
+<input id="DealerNo" name="DealerNo" type="hidden" value="dealerid:1519" />
+<input data-val="true" data-val-required="The bJs field is required." id="bJs" name="bJs" type="hidden" value="False" />
+<input data-val="true" data-val-number="The field PageSize must be a number." data-val-required="The PageSize field is required." id="PageSize" name="PageSize" type="hidden" value="12" />
+<input id="LinkSeo" name="LinkSeo" type="hidden" value="sl19" />
+<input id="KEYURL" name="KEYURL" type="hidden" value="dt19" />
+<input data-val="true" data-val-number="The field Step must be a number." data-val-required="The Step field is required." id="Step" name="Step" type="hidden" value="5000" />
+<input data-val="true" data-val-number="The field MaxPrice must be a number." data-val-required="The MaxPrice field is required." id="MaxPrice" name="MaxPrice" type="hidden" value="40000" />
+<input data-val="true" data-val-number="The field MaxRate must be a number." data-val-required="The MaxRate field is required." id="MaxRate" name="MaxRate" type="hidden" value="14" />
+<input data-val="true" data-val-number="The field MaxPricePerWeek must be a number." data-val-required="The MaxPricePerWeek field is required." id="MaxPricePerWeek" name="MaxPricePerWeek" type="hidden" value="250" />
+<input id="sSessionName" name="sSessionName" type="hidden" value="acs" />
+<input id="DetailLayoutPage" name="DetailLayoutPage" type="hidden" value="DetailAllInTwelve" />
+<input data-val="true" data-val-required="The isUseAskingPrice field is required." id="isUseAskingPrice" name="isUseAskingPrice" type="hidden" value="False" />
+<input data-val="true" data-val-required="The isUseComplianceYear field is required." id="isUseComplianceYear" name="isUseComplianceYear" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableSendMailToFriend field is required." id="EnableSendMailToFriend" name="EnableSendMailToFriend" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableFilePDFInDetails field is required." id="EnableFilePDFInDetails" name="EnableFilePDFInDetails" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableDownloadFloorplan field is required." id="EnableDownloadFloorplan" name="EnableDownloadFloorplan" type="hidden" value="False" />
+<input data-val="true" data-val-number="The field FilterBranch must be a number." id="FilterBranch" name="FilterBranch" type="hidden" value="" />
+<input data-val="true" data-val-number="The field AmountRepayment must be a number." data-val-required="The AmountRepayment field is required." id="AmountRepayment" name="AmountRepayment" type="hidden" value="250" /><input data-val="true" data-val-number="The field Rate must be a number." data-val-required="The Rate field is required." id="Rate" name="Rate" type="hidden" value="14" /><input data-val="true" data-val-number="The field iMonth must be a number." data-val-required="The iMonth field is required." id="iMonth" name="iMonth" type="hidden" value="48" /><input data-val="true" data-val-number="The field fDealershipFees must be a number." data-val-required="The fDealershipFees field is required." id="fDealershipFees" name="fDealershipFees" type="hidden" value="0" /><input id="FilterTypeCheckBox" name="FilterTypeCheckBox" type="hidden" value="NEW,USED,DEMO" />
+<input data-val="true" data-val-required="The EnableLocationKeyword field is required." id="EnableLocationKeyword" name="EnableLocationKeyword" type="hidden" value="False" />
+
+<input id="FilterSold" name="FilterSold" type="hidden" value="UNSOLD" />
+<input data-val="true" data-val-number="The field DaysOfSold must be a number." data-val-required="The DaysOfSold field is required." id="DaysOfSold" name="DaysOfSold" type="hidden" value="0" />
+<input data-val="true" data-val-required="The EnableFilterSold field is required." id="EnableFilterSold" name="EnableFilterSold" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableStockViews field is required." id="EnableStockViews" name="EnableStockViews" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnablePrice field is required." id="EnablePrice" name="EnablePrice" type="hidden" value="True" />
+
+
+<input data-val="true" data-val-required="The HideOdometer field is required." id="HideOdometer" name="HideOdometer" type="hidden" value="False" />
+
+<input data-val="true" data-val-required="The EnableSearchWeight field is required." id="EnableSearchWeight" name="EnableSearchWeight" type="hidden" value="True" />
+
+
+<input data-val="true" data-val-required="The ShowFilterMake field is required." id="ShowFilterMake" name="ShowFilterMake" type="hidden" value="True" />
+
+
+<input id="FilterClass" name="FilterClass" type="hidden" value="" />    <!-- using Stock Models -->
+    <div class="col-sm-4">
+        <div class="controls">  
+            <select class="form-control" id="oFrm_search_sMake" name="sMake" onchange="OnChangeoFromSearch('make')"><option value="All">View All Makes</option></select>             
+                 
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="controls">      
+            <select class="form-control" id="oFrm_search_sModel" name="sModel" onchange="OnChangeoFromSearch('model')"><option value="All">View All Models</option></select>            
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="controls">
+             
+            <select class="form-control" id="oFrm_search_sBody" name="sBodyType"><option>View All Types</option></select> 
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="clControlYear">
+            <div class="row">
+                <div class="col-sm-6 select-padleft">
+                    
+                    <div class="controls"><select class="form-control ddl-price-left" data-val="true" data-val-number="The field iYearMin must be a number." data-val-required="The iYearMin field is required." id="iYearMin" name="iYearMin"><option value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+<option value="2022">2022</option>
+<option value="2021">2021</option>
+<option value="2020">2020</option>
+<option value="2019">2019</option>
+<option value="2018">2018</option>
+<option value="2017">2017</option>
+<option value="2016">2016</option>
+<option value="2015">2015</option>
+<option value="2014">2014</option>
+<option value="2013">2013</option>
+<option value="2012">2012</option>
+<option value="2011">2011</option>
+<option value="2010">2010</option>
+<option value="2009">2009</option>
+<option value="2008">2008</option>
+<option value="2007">2007</option>
+<option value="2006">2006</option>
+<option value="2005">2005</option>
+<option value="2004">2004</option>
+<option value="2003">2003</option>
+<option value="2002">2002</option>
+<option value="2001">2001</option>
+<option value="2000">2000</option>
+<option value="1999">1999</option>
+<option value="1998">1998</option>
+<option value="1997">1997</option>
+<option value="1996">1996</option>
+<option value="1995">1995</option>
+<option value="1994">1994</option>
+<option value="1993">1993</option>
+<option value="1992">1992</option>
+<option value="1991">1991</option>
+<option value="1990">1990</option>
+<option value="1989">1989</option>
+<option value="1988">1988</option>
+<option value="1987">1987</option>
+<option value="1986">1986</option>
+<option selected="selected" value="0">Min Year</option>
+</select></div>
+                </div>
+                <div class="col-sm-6 select-padright">
+                    <div class="controls"><select class="form-control ddl-price-right" data-val="true" data-val-number="The field iYearMax must be a number." data-val-required="The iYearMax field is required." id="iYearMax" name="iYearMax"><option value="2027">Max Year</option>
+<option value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+<option value="2022">2022</option>
+<option value="2021">2021</option>
+<option value="2020">2020</option>
+<option value="2019">2019</option>
+<option value="2018">2018</option>
+<option value="2017">2017</option>
+<option value="2016">2016</option>
+<option value="2015">2015</option>
+<option value="2014">2014</option>
+<option value="2013">2013</option>
+<option value="2012">2012</option>
+<option value="2011">2011</option>
+<option value="2010">2010</option>
+<option value="2009">2009</option>
+<option value="2008">2008</option>
+<option value="2007">2007</option>
+<option value="2006">2006</option>
+<option value="2005">2005</option>
+<option value="2004">2004</option>
+<option value="2003">2003</option>
+<option value="2002">2002</option>
+<option value="2001">2001</option>
+<option value="2000">2000</option>
+<option value="1999">1999</option>
+<option value="1998">1998</option>
+<option value="1997">1997</option>
+<option value="1996">1996</option>
+<option value="1995">1995</option>
+<option value="1994">1994</option>
+<option value="1993">1993</option>
+<option value="1992">1992</option>
+<option value="1991">1991</option>
+<option value="1990">1990</option>
+<option value="1989">1989</option>
+<option value="1988">1988</option>
+<option value="1987">1987</option>
+<option value="1986">1986</option>
+</select></div>
+                </div>
+            </div>                
+        </div>
+    </div>
+    <div class="col-sm-4">
+            <div class="clControlPrice">
+                <div class="row">
+                    <div class="col-sm-6 select-padleft">
+                        <div class="controls"><select class="form-control ddl-year-left" id="MinPriceChoice" name="MinPriceChoice"><option selected="selected" value="0">Min Price</option>
+<option value="5000">$5,000</option>
+<option value="10000">$10,000</option>
+<option value="15000">$15,000</option>
+<option value="20000">$20,000</option>
+<option value="25000">$25,000</option>
+<option value="30000">$30,000</option>
+<option value="35000">$35,000</option>
+</select></div>
+                    </div>
+                    <div class="col-sm-6 select-padright">
+                        <div class="controls"><select class="form-control ddl-year-right" id="MaxPriceChoice" name="MaxPriceChoice"><option selected="selected" value="40000">Max Price</option>
+<option value="35000">$35,000</option>
+<option value="30000">$30,000</option>
+<option value="25000">$25,000</option>
+<option value="20000">$20,000</option>
+<option value="15000">$15,000</option>
+<option value="10000">$10,000</option>
+<option value="5000">$5,000</option>
+</select></div>
+                    </div>
+                </div>                
+            </div>
+    </div>
+    <div class="col-sm-4" style="text-align:center">
+        <div class="clControlYear">
+        <input type="hidden" value="SEARCH" name="btnSubmit" />
+            <input type="submit" class="btn btn-success" style="float:right;" value="SEARCH" name="btnSubmit" onclick="OnSubmit(this)" />
+        </div>            
+    </div>
+</form><script type="text/javascript">
+    function OnSubmit(evt) {
+        $('input[type="submit"]').attr('disabled', 'disabled');
+        $("#frmsearch5").submit();
+    }
+</script>
+ 
+            </div>
+    
+            <div class="col-lg-12">
+                <div class="row">
+                    <div class="col-sm-4 col-md-4 countVehicles">
+                        <b>50 </b>  vehicles in stock
+                        
+                    </div>
+                    <div class="col-sm-3 col-md-4 titleCurrent">
+                        Sort By
+                    </div>
+                    <div class="col-sm-5 col-md-4">                        
+                        <!-- new vu filter  -->
+                            <div id="id-filer-order">  <form action="/Stock/Stocklist/frmSortOrder" id="id-frm-filter-view-six" method="post">    <div class="frm-filter-left">
+<select class="form-control" id="filter_sort" name="s_sort_field"><option value="make">- Vehicle Make, A-Z</option>
+<option value="make_desc">- Vehicle Make, Z-A</option>
+<option value="build_year">- Year, Older to Newer</option>
+<option value="build_year_desc">- Year, Newer to Older</option>
+<option value="driveaway_price_desc">- Price, Higher</option>
+<option selected="selected" value="driveaway_price">- Price, Lower</option>
+<option value="odometer_desc">- Odometer, Higher</option>
+<option value="odometer">- Odometer, Lower</option>
+<option value="created_date_desc">- Newly Arrived</option>
+<option value="stock_number_desc">- Stock Number</option>
+</select>    </div>
+    <div class="frm-filter-right">
+<select class="form-control" data-val="true" data-val-number="The field ddl_PageSize must be a number." data-val-required="The ddl_PageSize field is required." id="filter_resultsperpage" name="ddl_PageSize"><option value="10000">All</option>
+<option value="4">- 4</option>
+<option value="6">- 6</option>
+<option selected="selected" value="12">- 12</option>
+<option value="24">- 24</option>
+<option value="36">- 36</option>
+<option value="48">- 48</option>
+</select>    </div>
+    <!-- using Stock Models -->
+
+<!-- General use -->
+<input id="sStockType" name="sStockType" type="hidden" value="view19" />
+<input id="DealerNo" name="DealerNo" type="hidden" value="dealerid:1519" />
+<input data-val="true" data-val-required="The bJs field is required." id="bJs" name="bJs" type="hidden" value="False" />
+<input data-val="true" data-val-number="The field PageSize must be a number." data-val-required="The PageSize field is required." id="PageSize" name="PageSize" type="hidden" value="12" />
+<input id="LinkSeo" name="LinkSeo" type="hidden" value="sl19" />
+<input id="KEYURL" name="KEYURL" type="hidden" value="dt19" />
+<input data-val="true" data-val-number="The field Step must be a number." data-val-required="The Step field is required." id="Step" name="Step" type="hidden" value="5000" />
+<input data-val="true" data-val-number="The field MaxPrice must be a number." data-val-required="The MaxPrice field is required." id="MaxPrice" name="MaxPrice" type="hidden" value="40000" />
+<input data-val="true" data-val-number="The field MaxRate must be a number." data-val-required="The MaxRate field is required." id="MaxRate" name="MaxRate" type="hidden" value="14" />
+<input data-val="true" data-val-number="The field MaxPricePerWeek must be a number." data-val-required="The MaxPricePerWeek field is required." id="MaxPricePerWeek" name="MaxPricePerWeek" type="hidden" value="250" />
+<input id="sSessionName" name="sSessionName" type="hidden" value="acs" />
+<input id="DetailLayoutPage" name="DetailLayoutPage" type="hidden" value="DetailAllInTwelve" />
+<input data-val="true" data-val-required="The isUseAskingPrice field is required." id="isUseAskingPrice" name="isUseAskingPrice" type="hidden" value="False" />
+<input data-val="true" data-val-required="The isUseComplianceYear field is required." id="isUseComplianceYear" name="isUseComplianceYear" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableSendMailToFriend field is required." id="EnableSendMailToFriend" name="EnableSendMailToFriend" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableFilePDFInDetails field is required." id="EnableFilePDFInDetails" name="EnableFilePDFInDetails" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableDownloadFloorplan field is required." id="EnableDownloadFloorplan" name="EnableDownloadFloorplan" type="hidden" value="False" />
+<input data-val="true" data-val-number="The field FilterBranch must be a number." id="FilterBranch" name="FilterBranch" type="hidden" value="" />
+<input data-val="true" data-val-number="The field AmountRepayment must be a number." data-val-required="The AmountRepayment field is required." id="AmountRepayment" name="AmountRepayment" type="hidden" value="250" /><input data-val="true" data-val-number="The field Rate must be a number." data-val-required="The Rate field is required." id="Rate" name="Rate" type="hidden" value="14" /><input data-val="true" data-val-number="The field iMonth must be a number." data-val-required="The iMonth field is required." id="iMonth" name="iMonth" type="hidden" value="48" /><input data-val="true" data-val-number="The field fDealershipFees must be a number." data-val-required="The fDealershipFees field is required." id="fDealershipFees" name="fDealershipFees" type="hidden" value="0" /><input id="FilterTypeCheckBox" name="FilterTypeCheckBox" type="hidden" value="NEW,USED,DEMO" /><input id="sMake" name="sMake" type="hidden" value="All" /><input id="sModel" name="sModel" type="hidden" value="All" /><input data-val="true" data-val-number="The field iYearMax must be a number." data-val-required="The iYearMax field is required." id="iYearMax" name="iYearMax" type="hidden" value="0" /><input data-val="true" data-val-number="The field iYearMin must be a number." data-val-required="The iYearMin field is required." id="iYearMin" name="iYearMin" type="hidden" value="0" /><input id="sBodyType" name="sBodyType" type="hidden" value="All" /><input id="sTransmission" name="sTransmission" type="hidden" value="All" /><input id="s_sort_field" name="s_sort_field" type="hidden" value="driveaway_price" /><input id="sDriveaway_price" name="sDriveaway_price" type="hidden" value="$0-$40000" /><input id="ddl_PageSize" name="ddl_PageSize" type="hidden" value="12" /><input id="s_DDL_DealerFilter" name="s_DDL_DealerFilter" type="hidden" value="All" /><input data-val="true" data-val-number="The field iStockListTotalPage must be a number." data-val-required="The iStockListTotalPage field is required." id="iStockListTotalPage" name="iStockListTotalPage" type="hidden" value="5" /><input id="MinPriceChoice" name="MinPriceChoice" type="hidden" value="0" /><input id="MaxPriceChoice" name="MaxPriceChoice" type="hidden" value="40000" /><input data-val="true" data-val-number="The field SetPricePerWeek must be a number." data-val-required="The SetPricePerWeek field is required." id="SetPricePerWeek" name="SetPricePerWeek" type="hidden" value="250" /><input data-val="true" data-val-number="The field SetRate must be a number." data-val-required="The SetRate field is required." id="SetRate" name="SetRate" type="hidden" value="13" /><input id="Slider_ATM" name="Slider_ATM" type="hidden" value="0kg - 4000kg" /><input id="Slider_Ball_Weight" name="Slider_Ball_Weight" type="hidden" value="0kg - 1000kg" /><input id="Slider_Tare_Weight" name="Slider_Tare_Weight" type="hidden" value="0kg - 6000kg" /><input id="Slider_Length" name="Slider_Length" type="hidden" value="0m - 12m" /><input id="Slider_Axles" name="Slider_Axles" type="hidden" value="1,2" /><input id="Slider_Year" name="Slider_Year" type="hidden" value="1985 - 2026" /><input id="Slider_Range" name="Slider_Range" type="hidden" value="0 - 500" /><input id="Slider_Odometer" name="Slider_Odometer" type="hidden" value="0 - 500" /><input id="sType" name="sType" type="hidden" value="vehicle" />
+<input data-val="true" data-val-required="The EnableLocationKeyword field is required." id="EnableLocationKeyword" name="EnableLocationKeyword" type="hidden" value="False" />
+
+<input id="FilterLocationKeyword" name="FilterLocationKeyword" type="hidden" value="All" /><input id="FilterSold" name="FilterSold" type="hidden" value="UNSOLD" />
+<input data-val="true" data-val-number="The field DaysOfSold must be a number." data-val-required="The DaysOfSold field is required." id="DaysOfSold" name="DaysOfSold" type="hidden" value="0" />
+<input data-val="true" data-val-required="The EnableFilterSold field is required." id="EnableFilterSold" name="EnableFilterSold" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableStockViews field is required." id="EnableStockViews" name="EnableStockViews" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnablePrice field is required." id="EnablePrice" name="EnablePrice" type="hidden" value="True" />
+
+
+<input data-val="true" data-val-required="The HideOdometer field is required." id="HideOdometer" name="HideOdometer" type="hidden" value="False" />
+
+<input data-val="true" data-val-required="The EnableSearchWeight field is required." id="EnableSearchWeight" name="EnableSearchWeight" type="hidden" value="True" />
+
+
+<input data-val="true" data-val-required="The ShowFilterMake field is required." id="ShowFilterMake" name="ShowFilterMake" type="hidden" value="True" />
+
+
+<input id="FilterClass" name="FilterClass" type="hidden" value="" />    <!-- using Stock Models -->   
+    <input type="submit" style="display:none;" name="submitfromfilter" value="submitfromfilter" id="submitfromfilter"/>
+</form><script type="text/javascript">
+    $(document).ready(function () {
+        $('#filter_sort').change(function () {
+            if (document.getElementById("id-frm-filter-view-six") != null) {
+                document.getElementById("id-frm-filter-view-six").submit();
+            } else {
+                document.getElementById("submitfromfilter").click();
+            }
+        })
+        $('#filter_resultsperpage').change(function () {
+            if (document.getElementById("id-frm-filter-view-six") != null) {
+                document.getElementById("id-frm-filter-view-six").submit();
+            } else {
+                document.getElementById("submitfromfilter").click();
+            }
+        })
+    })
+</script> </div>
+                        <!------->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<div style="clear:both;"></div><br />
+
+<div class="col-lg-12">       
+	<div class="row" id="div-stock-content"><!-- view list product -->
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3133798-acs.sl19-12/1/2008-mitsubishi-lancer-cj')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32370708&amp;w=350" alt='2008 MITSUBISHI LANCER for sale - $4,988'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9280</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3133798-acs.sl19-12/1/2008-mitsubishi-lancer-cj')">2008 MITSUBISHI LANCER ES CJ</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            166,300 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Petrol</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            HATCHBACK
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+STILL AVAILABLE - YES- YES -YES<br><br>MITSUBISHI LANCER 2 LITER ENG 5 SPEED MANUAL VERY ECONOMICAL CAR<br><br>EXCEPTIONAL CONDITION INSIDE AND OUT<br><br>SERVICE BOOKS AND 2 KEYS<br><br>ELECTRIC WINDOWS AND MUCH MUCH MORE. <br><br>RWC AND REGO COMES WITH IT AND 12 MONTH EXTENDED WARRANTY INCLUDED. INSPECTION WILL IMPRESS <br><br>PLEASE GENIUNE ENQUIRES ONLY. <br><br>WE ARE LOCATED JUST OFF THE EASTERN FREEWAY FAIRFEILD AREA. <br><br>PH. 0418 326 812 PETER
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $4,988</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$4,988</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3133798-acs.sl19-12/1/2008-mitsubishi-lancer-cj')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3119977-acs.sl19-12/1/2010-holden-cruze-jg')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=33266268&amp;w=350" alt='2010 HOLDEN CRUZE for sale - $5,888'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9254</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3119977-acs.sl19-12/1/2010-holden-cruze-jg')">2010 HOLDEN CRUZE CD JG</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            189,299 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Diesel</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            SEDAN
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+STILL AVAILABLE - YES- YES -YES<br><br>HOLDEN CRUZE CD AUTO DIESLE <br><br>EXCEPTIONAL CONDITION INSIDE AND OUT<br><br>SERVICE BOOKS <br><br>ELECTRIC WINDOWS AND MUCH MUCH MORE. <br><br>CAR COMES AS IS NO REGO NO RWC <br><br>INSPECTION WILL IMPRESS <br><br>PLEASE GENIUNE ENQUIRES ONLY. <br><br>WE ARE LOCATED JUST OFF THE EASTERN FREEWAY FAIRFEILD AREA. <br><br>PH. 0418 326 812 PETER
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $5,888</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$5,888</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3119977-acs.sl19-12/1/2010-holden-cruze-jg')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3145435-acs.sl19-12/1/2009-volkswagen-golf-vi')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32644761&amp;w=350" alt='2009 VOLKSWAGEN GOLF for sale - $6,488'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9298</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3145435-acs.sl19-12/1/2009-volkswagen-golf-vi')">2009 VOLKSWAGEN GOLF 90TSI TRENDLINE VI</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            196,840 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Petrol</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            HATCHBACK
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+STILL AVAILABLE - YES--YES--YES <br><br>VW GOLF AUTO 90 TSI TRENDLINE<br><br>EXCEPTIONAL CONDITION FOR THE AGE AND KM'S TRAVELLED<br><br>FULLY OPTIONED,INCLUDING FACTORY SERVICE BOOKS <br><br>COMES WITH RWC ,, REGO AND 12 MONTHS EXTANDED WARRANTY <br><br>AUTOHOUSE MOTORS <br><br>725 HEIDELBERG ROAD ALPHINGTON FOR FURTHER INQUIRIES <br><br>PETER : 0418-326-812 and Karan 0466-022-646
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $6,488</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$6,488</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3145435-acs.sl19-12/1/2009-volkswagen-golf-vi')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3146213-acs.sl19-12/1/2009-hyundai-i30-fd')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="/Areas/Stock/Content/images/noimage3.jpg" alt="">
+                                        </div>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9260</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3146213-acs.sl19-12/1/2009-hyundai-i30-fd')">2009 HYUNDAI I30 SX FD</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            203,005 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Petrol</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            HATCHBACK
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+EXCELLENT CONDITION INSIDE AND OUT <br><br>HYUNDA I30 SX AUTO 1.8 LITER ENG AUTO<br><br>COMES-RWC AND REGO AND SERVICE BOOKS<br><br>-12 MONTHS EXTENDED WARRANTY (INTEGRITY) <br><br>INSPECTION WILL IMPRESS LOOKING FOR GENUINE INQUARIES PLEASE <br><br>AUTOHOUSE MOTORS<br>725 HEIDELBERG ROAD ALPHINGTON <br><br>FOR FURTHER INQUIRIES PLEASE PHONE<br>PETER:0418-326-812 / KARAN 0466022646
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $6,888</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$6,888</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3146213-acs.sl19-12/1/2009-hyundai-i30-fd')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3159132-acs.sl19-12/1/2009-holden-astra-ah')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=33044647&amp;w=350" alt='2009 HOLDEN ASTRA for sale - $6,888'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9323</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3159132-acs.sl19-12/1/2009-holden-astra-ah')">2009 HOLDEN ASTRA CD AH</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            157,562 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Petrol</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            HATCHBACK
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+HOLDEN ASTRA AH CD HATCHBACK AUTO<br><br>WOULD HAVE TO BE ONE OF THE BEST AVAILABLE<br><br>LAST OF THE MODLE<br><br>SERVICE BOOKS FROM NEW, GENUINE ISPECTION WILL DEFINATLEY IMPRESS<br><br>RWC, REGO AND 12 MONTHS EXTANDED WARRANTY COMES WITH IT<br><br>PLEASE GENUINE ENQUARIES<br><br>WE ARE LOCATED JUST OFF THE EASTERN FREEWAY FAIRFEILD AREA. <br><br>PH. 0418 326 812 PETER
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $6,888</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$6,888</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3159132-acs.sl19-12/1/2009-holden-astra-ah')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3119567-acs.sl19-12/1/2007-peugeot-307-t6')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=31966696&amp;w=350" alt='2007 PEUGEOT 307 for sale - $6,888'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9272</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3119567-acs.sl19-12/1/2007-peugeot-307-t6')">2007 PEUGEOT 307 XSE HDI T6</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            100,503 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Diesel</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            HATCHBACK
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $6,888</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$6,888</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3119567-acs.sl19-12/1/2007-peugeot-307-t6')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3154639-acs.sl19-12/1/2007-subaru-impreza-s-my07')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32882606&amp;w=350" alt='2007 SUBARU IMPREZA for sale - $6,988'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9316</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3154639-acs.sl19-12/1/2007-subaru-impreza-s-my07')">2007 SUBARU IMPREZA LUXURY S MY07</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            188,300 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Petrol</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            HATCHBACK
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+STILL AVAILABLE - YES-- YES -- YES<br><br>SUBARU IMPREZA LUXURY AUTO 4X4 <br><br>GREAT CONDITION INSIDE AND OUT LOTS OF EXTRAS<br><br>INCLUDING FACTORY SUNROOF, LEATHER SEATS, AND REVERSING CAMERA<br><br>ELECTRIC WINDOW 4X4 AUTOMATIC<br><br>COMES WITH RWC AND 12 MONTHS EXTENDED WARRANTY<br><br>PLEASE GENUINE ENQUARIES<br><br>WE ARE LOCATED 9 KLMS EAST OF THE CBD.725 HEIDELBERG RD. ALPHINGTON.<br><br>PLEASE GENIUNE ENQUIRES ONLY.PH.0418 326 812
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $6,988</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$6,988</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3154639-acs.sl19-12/1/2007-subaru-impreza-s-my07')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3154661-acs.sl19-12/1/2010-toyota-rav4-aca33r-my09')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32882949&amp;w=350" alt='2010 TOYOTA RAV4 for sale - $7,488'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9315</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3154661-acs.sl19-12/1/2010-toyota-rav4-aca33r-my09')">2010 TOYOTA RAV4 CRUISER ACA33R MY09</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            322,980 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Petrol</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            WAGON
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+GREAT CONDITION THROUGOUT<br><br>TOYOTA RAV4 CUISER 4X4 AUTO <br>INSPECTION WILL IMPRESS<br><br>-12 MONTHS EXTENDED WARRANTY (INTEGRITY)<br><br>RWC AND 12 MONTHS EXTENDED WAARNTY INCLUDED<br><br>AUTOHOUSE MOTORS<br>725 HEIDELBERG ROAD ALPHINGTON 3078<br><br>FOR FURTHER INQUIRIES PLEASE PHONE <br>PETER: 0418-326-812<br>
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $7,488</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$7,488</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3154661-acs.sl19-12/1/2010-toyota-rav4-aca33r-my09')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3157601-acs.sl19-12/1/2014-holden-cruze-jh-series-ii')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32958393&amp;w=350" alt='2014 HOLDEN CRUZE for sale - $7,888'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9320</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3157601-acs.sl19-12/1/2014-holden-cruze-jh-series-ii')">2014 HOLDEN CRUZE EQUIPE JH Series II</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            114,110 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Petrol</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            HATCHBACK
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+STILL AVAILABLE - YES-- YES --YES<br><br>HOLDEN CRUZE EQUIPE HATCHBACK AUTO 1.8 LITER<br><br>EXCEPTIONAL CONDITION INSIDE AND OUT<br><br>SERVICE BOOKS FROM NEW LOOK<br><br>ELECTRIC WINDOWS AND MUCH MUCH MORE. <br><br>RWC AND REGO COMES WITH IT AND 12 MONTH EXTENDED WARRANTY INCLUDED. INSPECTION WILL IMPRESS <br><br>PLEASE GENIUNE ENQUIRES ONLY. <br><br>WE ARE LOCATED JUST OFF THE EASTERN FREEWAY FAIRFEILD AREA. <br><br>PH. 0418 326 812 PETER
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $7,888</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$7,888</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3157601-acs.sl19-12/1/2014-holden-cruze-jh-series-ii')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3130105-acs.sl19-12/1/2007-volkswagen-golf-v')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=32247789&amp;w=350" alt='2007 VOLKSWAGEN GOLF for sale - $7,888'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9283</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3130105-acs.sl19-12/1/2007-volkswagen-golf-v')">2007 VOLKSWAGEN GOLF TRENDLINE V</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            88,100 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Petrol</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            HATCHBACK
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+STILL AVAILABLE - YES--YES--YES <br><br>VW GOLF 5 SPEED MANUAL VERY VERY LOW KM'S 2 KEYS<br><br>SERVICE BOOKS <br><br>COMES WITH RWC ,, REGO AND 12 MONTHS EXTANDED WARRANTY <br><br>AUTOHOUSE MOTORS <br><br>725 HEIDELBERG ROAD ALPHINGTON FOR FURTHER INQUIRIES <br><br>PETER : 0418-326-812 and Karan 0466-022-646
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $7,888</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$7,888</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3130105-acs.sl19-12/1/2007-volkswagen-golf-v')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3161323-acs.sl19-12/1/2006-honda-cr-v-rd')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=33052775&amp;w=350" alt='2006 HONDA CR-V for sale - $7,888'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9328</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3161323-acs.sl19-12/1/2006-honda-cr-v-rd')">2006 HONDA CR-V  RD</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            5 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            232,300 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            4 Cylinder
+                                                                <span>Petrol</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            WAGON
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+STILL AVAILABLE - YES-- YES --YES<br><br>HONDA CR-V AUTO 4WD <br><br>SERVICE HISTORY ,<br><br>IN EXCELLENT CONDITION. LOATS OF EXTRAS. <br><br>RWC AND REGO 12 MONTH EXTENDED WARRANTY INCLUDED<br><br>SERVICE HISTORY , IN EXCELLENT CONDITION .LOTS OF EXTRAS. <br><br>PLEASE GENIUNE ENQUIRES ONLY. <br><br>WE ARE LOCATED 9 KLMS EAST OF THE CBD MELBOURNE.JUST OFF THE EASTERN FREEWAY CHANDLER HWY EXIT. PH. 0418 326 812 PETER
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $7,888</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$7,888</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3161323-acs.sl19-12/1/2006-honda-cr-v-rd')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 veh-class-USED">
+                        
+                        
+
+                        <a rel="link-detail" href="javascript:void(0)">
+                            <div class="box-product box-product-hover"> 
+                                                            
+                                
+                                    <div onclick="GoToDetailAreas('/Used-cars-for-sale/3049689-acs.sl19-12/1/2006-mercedes-benz-clk-class-c209-my06')" class="box-resize">
+                                        <div class="resize-img">
+                                            <img src="//service.ultimate.net.au/ubs_mtaq/member/ws/ubs_mtaq_show_photo.asp?apikey=ubs.webdesign&amp;pic_id=30970997&amp;w=350" alt='2006 MERCEDES-BENZ CLK-CLASS for sale - $8,580'>
+                                        </div>
+										<span class="hdf-type hdf-type-USED" style="display:none;">USED</span>
+                                        <span class="hdf-StockNumber" style="display:none;">S/N. 9069</span>
+                                    </div>
+                                
+
+
+                                <div class="clearfix"></div>
+                                <h3 onclick="GoToDetailAreas('/Used-cars-for-sale/3049689-acs.sl19-12/1/2006-mercedes-benz-clk-class-c209-my06')">2006 MERCEDES-BENZ CLK-CLASS CLK280 ELEGANCE C209 MY06</h3>
+
+
+                                <div class="box-product-info">
+                                    <div class="box-product-specifications">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                        <p class="cl-seats">
+                                                            <i></i>
+                                                            4 <span>seat</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-odometer">
+                                                            <i></i>
+                                                            141,500 <span>KM</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                        <p class="cl-senginedes">
+
+                                                            
+                                                            
+                                                                <i></i>
+                                                            6 Cylinder
+                                                                <span>Petrol</span>
+                                                        </p>
+                                                </div>
+                                                <div class="col-xs-3">
+                                                    
+                                                        <p class="cl-transmission">
+                                                            <i></i>
+                                                            COUPE
+                                                        </p>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="box-product-description">
+
+EXCELLENT CONDITION INSIDE AND OUT<br><br>MERSEDES CLK 280 AUTO VERY VERY LOW KM'S <br>APPLE PLAY INSTALLED ALREDY <br><br>COMES-RWC AND REGO AND SERVICE BOOKS AND 2 KEYS<br><br>-12 MONTHS EXTENDED WARRANTY (INTEGRITY) <br><br>INSPECTION WILL IMPRESS PLEASE GENIUNE ENQUIRES ONLY. <br><br>WE ARE LOCATED JUST OFF THE EASTERN FREEWAY FAIRFEILD AREA. <br><br>PH. 0418 326 812 PETER
+                                                                       
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="box-product-price">
+                                        <div class="row">
+                                            <div class="col-xs-6 cl-price">
+                                                <div class="hdf-was-price" hidden>
+                                                        <p>
+                                                        </p>
+                                                            <h4><span>Price:</span> $8,580</h4>
+                                                </div>
+
+                                                <div class="default-price"> 
+                                                        <h4>$8,580</h4>
+                                                         <span class="rep-text-lbl">Excl. Govt. Charges</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <div class="more-info" onclick="GoToDetailAreas('/Used-cars-for-sale/3049689-acs.sl19-12/1/2006-mercedes-benz-clk-class-c209-my06')">MORE DETAILS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                                    
+                            
+                                
+                            </div>
+                        </a>
+
+
+                    </div>
+                 <div style="clear: both;"></div>
+                    <div>
+                        <form action="/Stock/Stocklist/frmStockListPage" method="post">    <!-- Begin Vu 20-4-2015 Support for PHP -->
+    <input type="hidden" name="temp_s_DDL_DealerFilter" id="temp_s_DDL_DealerFilter" value="All"/>
+    <input type="hidden" name="temp_s_sort_field" id="temp_s_sort_field" value="driveaway_price"/>
+    <!-- End Vu 20-4-2015 Support for PHP -->
+<input data-val="true" data-val-number="The field iPageNumber must be a number." data-val-required="The iPageNumber field is required." id="iPageNumber" name="iPageNumber" type="hidden" value="1" />     <!-- using Stock Models -->
+
+<!-- General use -->
+<input id="sStockType" name="sStockType" type="hidden" value="view19" />
+<input id="DealerNo" name="DealerNo" type="hidden" value="dealerid:1519" />
+<input data-val="true" data-val-required="The bJs field is required." id="bJs" name="bJs" type="hidden" value="False" />
+<input data-val="true" data-val-number="The field PageSize must be a number." data-val-required="The PageSize field is required." id="PageSize" name="PageSize" type="hidden" value="12" />
+<input id="LinkSeo" name="LinkSeo" type="hidden" value="sl19" />
+<input id="KEYURL" name="KEYURL" type="hidden" value="dt19" />
+<input data-val="true" data-val-number="The field Step must be a number." data-val-required="The Step field is required." id="Step" name="Step" type="hidden" value="5000" />
+<input data-val="true" data-val-number="The field MaxPrice must be a number." data-val-required="The MaxPrice field is required." id="MaxPrice" name="MaxPrice" type="hidden" value="40000" />
+<input data-val="true" data-val-number="The field MaxRate must be a number." data-val-required="The MaxRate field is required." id="MaxRate" name="MaxRate" type="hidden" value="14" />
+<input data-val="true" data-val-number="The field MaxPricePerWeek must be a number." data-val-required="The MaxPricePerWeek field is required." id="MaxPricePerWeek" name="MaxPricePerWeek" type="hidden" value="250" />
+<input id="sSessionName" name="sSessionName" type="hidden" value="acs" />
+<input id="DetailLayoutPage" name="DetailLayoutPage" type="hidden" value="DetailAllInTwelve" />
+<input data-val="true" data-val-required="The isUseAskingPrice field is required." id="isUseAskingPrice" name="isUseAskingPrice" type="hidden" value="False" />
+<input data-val="true" data-val-required="The isUseComplianceYear field is required." id="isUseComplianceYear" name="isUseComplianceYear" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableSendMailToFriend field is required." id="EnableSendMailToFriend" name="EnableSendMailToFriend" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableFilePDFInDetails field is required." id="EnableFilePDFInDetails" name="EnableFilePDFInDetails" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableDownloadFloorplan field is required." id="EnableDownloadFloorplan" name="EnableDownloadFloorplan" type="hidden" value="False" />
+<input data-val="true" data-val-number="The field FilterBranch must be a number." id="FilterBranch" name="FilterBranch" type="hidden" value="" />
+<input data-val="true" data-val-number="The field AmountRepayment must be a number." data-val-required="The AmountRepayment field is required." id="AmountRepayment" name="AmountRepayment" type="hidden" value="250" /><input data-val="true" data-val-number="The field Rate must be a number." data-val-required="The Rate field is required." id="Rate" name="Rate" type="hidden" value="14" /><input data-val="true" data-val-number="The field iMonth must be a number." data-val-required="The iMonth field is required." id="iMonth" name="iMonth" type="hidden" value="48" /><input data-val="true" data-val-number="The field fDealershipFees must be a number." data-val-required="The fDealershipFees field is required." id="fDealershipFees" name="fDealershipFees" type="hidden" value="0" /><input id="FilterTypeCheckBox" name="FilterTypeCheckBox" type="hidden" value="NEW,USED,DEMO" /><input id="sMake" name="sMake" type="hidden" value="All" /><input id="sModel" name="sModel" type="hidden" value="All" /><input data-val="true" data-val-number="The field iYearMax must be a number." data-val-required="The iYearMax field is required." id="iYearMax" name="iYearMax" type="hidden" value="0" /><input data-val="true" data-val-number="The field iYearMin must be a number." data-val-required="The iYearMin field is required." id="iYearMin" name="iYearMin" type="hidden" value="0" /><input id="sBodyType" name="sBodyType" type="hidden" value="All" /><input id="sTransmission" name="sTransmission" type="hidden" value="All" /><input id="s_sort_field" name="s_sort_field" type="hidden" value="driveaway_price" /><input id="sDriveaway_price" name="sDriveaway_price" type="hidden" value="$0-$40000" /><input data-val="true" data-val-number="The field ddl_PageSize must be a number." data-val-required="The ddl_PageSize field is required." id="ddl_PageSize" name="ddl_PageSize" type="hidden" value="12" /><input id="s_DDL_DealerFilter" name="s_DDL_DealerFilter" type="hidden" value="All" /><input data-val="true" data-val-number="The field iStockListTotalPage must be a number." data-val-required="The iStockListTotalPage field is required." id="iStockListTotalPage" name="iStockListTotalPage" type="hidden" value="5" /><input id="MinPriceChoice" name="MinPriceChoice" type="hidden" value="0" /><input id="MaxPriceChoice" name="MaxPriceChoice" type="hidden" value="40000" /><input data-val="true" data-val-number="The field SetPricePerWeek must be a number." data-val-required="The SetPricePerWeek field is required." id="SetPricePerWeek" name="SetPricePerWeek" type="hidden" value="250" /><input data-val="true" data-val-number="The field SetRate must be a number." data-val-required="The SetRate field is required." id="SetRate" name="SetRate" type="hidden" value="13" /><input id="Slider_ATM" name="Slider_ATM" type="hidden" value="0kg - 4000kg" /><input id="Slider_Ball_Weight" name="Slider_Ball_Weight" type="hidden" value="0kg - 1000kg" /><input id="Slider_Tare_Weight" name="Slider_Tare_Weight" type="hidden" value="0kg - 6000kg" /><input id="Slider_Length" name="Slider_Length" type="hidden" value="0m - 12m" /><input id="Slider_Axles" name="Slider_Axles" type="hidden" value="1,2" /><input id="Slider_Year" name="Slider_Year" type="hidden" value="1985 - 2026" /><input id="Slider_Range" name="Slider_Range" type="hidden" value="0 - 500" /><input id="Slider_Odometer" name="Slider_Odometer" type="hidden" value="0 - 500" />
+<input data-val="true" data-val-required="The EnableLocationKeyword field is required." id="EnableLocationKeyword" name="EnableLocationKeyword" type="hidden" value="False" />
+
+<input id="FilterLocationKeyword" name="FilterLocationKeyword" type="hidden" value="All" /><input id="FilterSold" name="FilterSold" type="hidden" value="UNSOLD" />
+<input data-val="true" data-val-number="The field DaysOfSold must be a number." data-val-required="The DaysOfSold field is required." id="DaysOfSold" name="DaysOfSold" type="hidden" value="0" />
+<input data-val="true" data-val-required="The EnableFilterSold field is required." id="EnableFilterSold" name="EnableFilterSold" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnableStockViews field is required." id="EnableStockViews" name="EnableStockViews" type="hidden" value="False" />
+<input data-val="true" data-val-required="The EnablePrice field is required." id="EnablePrice" name="EnablePrice" type="hidden" value="True" />
+
+
+<input data-val="true" data-val-required="The HideOdometer field is required." id="HideOdometer" name="HideOdometer" type="hidden" value="False" />
+
+<input data-val="true" data-val-required="The EnableSearchWeight field is required." id="EnableSearchWeight" name="EnableSearchWeight" type="hidden" value="True" />
+
+
+<input data-val="true" data-val-required="The ShowFilterMake field is required." id="ShowFilterMake" name="ShowFilterMake" type="hidden" value="True" />
+
+
+<input id="FilterClass" name="FilterClass" type="hidden" value="" />    <!-- using Stock Models -->
+        <div class="text-center">
+	        <ul class="pagination pagination">
+                        <li class="isactive active">
+                            <input type="submit" name="btnStockPage" value="1" id="GetActivePage" />
+                        </li>
+                        <li class="isactive ">
+                            <input type="submit" name="btnStockPage" value="2" id="" />
+                        </li>
+                        <li class="isactive ">
+                            <input type="submit" name="btnStockPage" value="3" id="" />
+                        </li>
+                        <li class="isactive ">
+                            <input type="submit" name="btnStockPage" value="4" id="" />
+                        </li>
+                        <li class="isactive ">
+                            <input type="submit" name="btnStockPage" value="5" id="" />
+                        </li>
+
+                    <li id="idNext" class="btnnext">
+                        <input type="submit" name="btnStockPage" value="NEXT" />
+                    </li>
+	        </ul>
+        </div>
+</form>
+                    </div>
+            <div style="clear: both;"></div>
+	</div>
+</div>
+
+            </div>
+        </div>
+        <!--end:.container-->
+    </div>
+</div>
+    </div>
+</div>
+    
+<!------------------------------------ begin logoHome-class ----------------------------------->
+<div class="logoHome-class">
+    <div class="container">
+        <div class="row">
+            <div class="logo-brand text-center">
+                <div class="col-xs-2 col-sm-1 col-md-1 col-lg-1">
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2">
+                    <img src="/Content/images/logo1.png" class="img-responsive" />
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2">
+                    <img src="/Content/images/logo2.png" class="img-responsive" />
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2">
+                    <img src="/Content/images/logo3.png" class="img-responsive" />
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2">
+                    <img src="/Content/images/logo4.png" class="img-responsive" />
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2">
+                    <img src="/Content/images/logo5.png" class="img-responsive" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!------------------------------------ end logoHome-class ----------------------------------->
+
+<!-- /Footer
+=================================-->
+<footer>
+    <div class="footer-info">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6 col-md-4 col-lg-4">
+                    <div class="footer-boxs">
+                        <h3>AUTO HOUSE MOTORS</h3>
+
+                            <p class="address-class">
+                                <img src="/Content/images/location-icon.png" />
+                                <a href="https://goo.gl/maps/tE6BVrGsKeJ2" target="_blank">
+                                725 Heidelberg Road
+, <br />
+                                    Alphington VIC 3078
+                                </a>
+                            </p>
+                            <p class="phone-class">
+								<img src="/Content/images/phone-icon.png" />
+								
+								<a href="tel:0418 326 812">0418 326 812</a><br>
+								<a href="tel:0434 630 980">0434 630 980</a>
+							</p>
+                            <p class="email-class"><img src="/Content/images/email-icon.png" /><a href="mailto:sales@autohousemotors.com.au">sales@autohousemotors.com.au</a></p>
+                        <p style="margin-bottom: 0px; line-height:2.4;"><img src="/Content/images/hours-icon.png" />Trading hours:</p>
+                        <div class="hours-class-footer">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="width-class">Monday - Friday:</td>
+                                        <td>8:30AM - 5:00PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="width-class">Saturday :</td>
+                                        <td>8:30AM - 2:30PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="width-class">Sunday :</td>
+                                        <td>Closed</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="img-vacc"><img src="/Content/images/vacc-img.jpg" /></p>                   
+
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-8 col-lg-8">                    
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.3997031870726!2d145.02813721578676!3d-37.78067157975843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad643f5a38b357f%3A0xe2c436bfde043b16!2sAutohouse+motors!5e0!3m2!1sen!2s!4v1486035048203" width="100%" height="340" frameborder="0" style="border:0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>        
+    </div>
+    <div class="footer-copyright text-center">        
+        <p><a href="/">Home</a> / <a href="/Used-Cars-For-Sale">Used Cars For Sale</a> / <a href="/Finance">Finance</a> / <a href="/Warranty">Warranty</a> / <a href="/Sell-Your-Car">Sell Your Car</a> / <a href="/Contact-Us">Contact Us</a></p>
+        <p>Copyright 2025 by <b>Auto House Motors</b> | <a href="/Privacy-Policy">Privacy Policy</a> / <a href="/Sitemap">Sitemap</a></p>
+    </div>
+</footer>
+
+<p id="btnTopPages">
+    <a href="#top">
+        <i class="fa fa-angle-up"></i>
+        <span>Top</span>
+    </a>
+</p>
+
+<script language="javascript" type="text/javascript">
+
+    $(document).ready(function () {
+        // hide #btnTopPages first
+        $("#btnTopPages").hide();
+
+        // fade in #btnTopPages
+        $(function () {
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 100) {
+                    $('#btnTopPages').fadeIn();
+                } else {
+                    $('#btnTopPages').fadeOut();
+                }
+
+                //if ($(this).scrollTop() > 50) {
+                if ($(".header").offset().top > 100) {
+                    $(".navbar-fixed-top").addClass("top-nav-collapse");
+                } else {
+                    $(".navbar-fixed-top").removeClass("top-nav-collapse");
+                }
+            });
+
+            // scroll body to 0px on click
+            $('#btnTopPages a').click(function () {
+                $('body,html').animate({
+                    scrollTop: 0
+                }, 800);
+                return false;
+            });
+        });
+
+    });
+</script>
+   
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-92798668-1', 'auto');
+  ga('send', 'pageview');
+</script>
+    <script type="text/javascript">
+        $("label.topNav-menu").click(function () {
+            $("body").toggleClass("is-hidden");
+        });
+    </script>
+
+</body>
+</html>
